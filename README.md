@@ -44,8 +44,9 @@ npx envsdk push vercel --project my-app
 
 ## Docs
 
-| Topic | |
+| | |
 |-------|--|
+| Website | [envsdk.vercel.app](https://envsdk.vercel.app) |
 | Getting started | [`docs/getting-started.md`](docs/getting-started.md) |
 | API reference | [`docs/api-reference.md`](docs/api-reference.md) |
 | CLI reference | [`docs/cli-reference.md`](docs/cli-reference.md) |
