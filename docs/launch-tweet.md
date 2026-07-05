@@ -1,71 +1,85 @@
-## Thread
+## Launch Thread
 
-### 1/5
-Just shipped envsdk v0.1.0 🚀
+### 1/5 🚀
 
-Type-safe environment variables for TypeScript — define a schema once, validate everywhere, deploy to any platform.
+just shipped envsdk — type-safe environment variables for TypeScript.
+
+define a schema once. validate at startup. push to Vercel, GitHub, Cloudflare from one CLI. types fall out for free.
 
 ```ts
 const config = env.validate({
   DATABASE_URL: env.string().url(),
   PORT: env.number().default(3000),
-  NODE_ENV: env.enum(["dev","staging","prod"]),
+  NODE_ENV: env.enum(["dev", "staging", "prod"] as const),
   API_KEY: env.string().secret(),
 })
-// ✅ type-safe, validated, ready
+// config.PORT → number (3000)
+// config.NODE_ENV → "dev" | "staging" | "prod"
 ```
 
 ### 2/5
-The problem: env vars are the silent deploy-killer.
 
-Wrong type? Missing variable? Deployed at 2 AM and DATABASE_URL was undefined? We've all been there.
+env vars are the silent deploy-killer 🎯
 
-envsdk catches these BEFORE deploy. Not at runtime. Not in production.
+wrong type? missing var? crashed at 2 AM because DATABASE_URL was undefined?
+
+we've all been there.
+
+envsdk catches these BEFORE deploy — not at runtime, not in prod.
 
 ```sh
-npx envsdk validate
-# ✗ DATABASE_URL: missing
-# ✗ PORT: expected number, got "abc"
-# ✓ NODE_ENV: "production"
+$ npx envsdk validate
+✓ All 5 environment variables are valid
+
+DATABASE_URL=https://db.example.com
+PORT=4000
+NODE_ENV=production
+API_KEY=••••••
 ```
 
 ### 3/5
-Schema builders that actually cover what you need:
+
+schema builders that actually cover what you need:
 
 • env.string().url() | .email() | .pattern()
-• env.number() with parsing
+• env.number() with parsing + defaults
 • env.boolean() — "yes"/"1"/"true"
-• env.enum(["a","b","c"])
+• env.enum(["a", "b", "c"]) — inferred union types
 • env.json() — typed JSON.parse
 • .optional(), .default(), .secret(), .transform()
 
-All inferred. Zero manual type annotations.
+zero manual type annotations. all inferred.
 
 ### 4/5
-Push & pull env vars across platforms from one CLI:
+
+push & pull env vars across platforms from ONE CLI:
 
 ```sh
-npx envsdk push vercel --project my-app
-npx envsdk pull github --repo owner/repo
-npx envsdk diff cloudflare --account my-team
+$ npx envsdk push vercel --project my-app --dry-run
+$ npx envsdk pull github --repo owner/repo
+$ npx envsdk diff cloudflare --account my-team
 ```
 
-Adapters for Vercel, GitHub Actions, Cloudflare Workers — and a testing adapter for your test suite.
-
-```ts
-import { vercel } from "envsdk/vercel"
-import { testing } from "envsdk/testing"
-```
+adapters for Vercel, GitHub Actions, Cloudflare Workers — plus a testing adapter for your test suite. one workflow. any platform.
 
 ### 5/5
+
+try it in 5 seconds — no install needed:
+
+```sh
+npx envsdk validate --schema env.config.ts
+```
+
+or add as a dependency:
+
+```sh
 npm install envsdk
+```
 
-• Zero-config validation
-• TypeScript-first (all types inferred)
-• Platform-agnostic (same schema everywhere)
-• Open source
+→ envsdk.vercel.app (docs + demo)
+→ npmjs.com/package/envsdk
+→ gitlab.com/arjunkshah/envsdk
 
-Docs: github.com/arjunkshah/envsdk
-npm: npmjs.com/package/envsdk
+MIT. open source. built for TypeScript.
 
-Built with @opencode (this entire session was agent-driven).
+(P.S. this entire project — 31 passing tests, full docs site, 6 demo videos — was built with @codebuff AI. the future of shipping is agent-driven. 🤖)
