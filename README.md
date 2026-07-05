@@ -1,6 +1,15 @@
-# envsdk
+<div align="center">
+  <img src="./envsdklogo.png" alt="envsdk" width="120" />
+  <h1 align="center">envsdk</h1>
+  <p align="center">Type-safe environment variables for TypeScript —<br />define, validate, deploy everywhere.</p>
 
-Type-safe environment variable SDK — define, validate, deploy.
+  <p align="center">
+    <a href="https://npmjs.com/package/envsdk"><img src="https://img.shields.io/npm/v/envsdk?style=flat&label=npm&color=000" alt="npm" /></a>
+    <a href="https://envsdk.vercel.app"><img src="https://img.shields.io/badge/web-envsdk.vercel.app-000?style=flat" alt="website" /></a>
+    <a href="https://gitlab.com/arjunkshah/envsdk"><img src="https://img.shields.io/badge/gitlab-repo-000?style=flat" alt="gitlab" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-000?style=flat" alt="license" /></a>
+  </p>
+</div>
 
 ```ts
 import { env } from "envsdk"
@@ -11,9 +20,8 @@ const config = env.validate({
   NODE_ENV: env.enum(["dev", "staging", "prod"] as const),
   API_KEY: env.string().secret(),
 })
+//    ^? { DATABASE_URL: string; PORT: number; NODE_ENV: "dev" | "staging" | "prod"; API_KEY: string }
 ```
-
-[GitLab](https://gitlab.com/arjunkshah/envsdk) — [npm](https://npmjs.com/package/envsdk)
 
 ## Install
 
@@ -21,12 +29,35 @@ const config = env.validate({
 npm install envsdk
 ```
 
-## SDK Surface
+## Quick Start
 
-### Schema builders
+```sh
+# 1. Create a schema
+echo 'export default { DATABASE_URL: env.string().url() }' > env.config.ts
 
-| Builder | TS Type | Description |
-|---------|---------|-------------|
+# 2. Validate your environment
+npx envsdk validate
+
+# 3. Push to Vercel, GitHub, or Cloudflare
+npx envsdk push vercel --project my-app
+```
+
+## Docs
+
+| Topic | |
+|-------|--|
+| Getting started | [`docs/getting-started.md`](docs/getting-started.md) |
+| API reference | [`docs/api-reference.md`](docs/api-reference.md) |
+| CLI reference | [`docs/cli-reference.md`](docs/cli-reference.md) |
+| Platform adapters | [`docs/platform-adapters.md`](docs/platform-adapters.md) |
+| Advanced | [`docs/advanced.md`](docs/advanced.md) |
+
+## API Surface
+
+### Schema Builders
+
+| Builder | Type | Description |
+|---------|------|-------------|
 | `env.string()` | `string` | Plain string |
 | `env.string().url()` | `string` | URL-validated |
 | `env.string().email()` | `string` | Email-validated |
@@ -42,69 +73,43 @@ env.string().optional()          // allow undefined
 env.string().default("fallback") // default value
 env.string().secret()            // redact in CLI output
 env.string().pattern(/^[a-z]+$/) // regex validation
-env.string().transform(s => s.trim()) // transform value
-env.string().description("DB URL")    // human label
+env.string().transform(s.trim)   // transform value
+env.string().description("...")  // human label
 ```
 
-### Validate
+### Validation
 
 ```ts
-// Throws EnvValidationError on missing required vars
-const config = env.validate(schema)
-
-// Safe — get errors back
-const result = env.safeValidate(schema)
-if (!result.success) {
-  console.error(result.errors)
-}
-
-// Test with mock env
-const config = env.validate(schema, {
-  env: { DATABASE_URL: "https://db.example.com" },
-})
+env.validate(schema)           // throws on error
+env.safeValidate(schema)       // returns { success, data, errors }
+env.validate(schema, { env })  // inject mock env
 ```
 
-### Platform adapters
+## CLI
+
+```sh
+npx envsdk validate [--schema env.config.ts] [--env .env]
+npx envsdk push vercel --project my-app [--dry-run]
+npx envsdk pull vercel --project my-app [--format json]
+npx envsdk diff vercel --project my-app
+```
+
+## Platform Adapters
+
+| Import | Platform | Auth |
+|--------|----------|------|
+| `envsdk/vercel` | Vercel | `VERCEL_TOKEN` |
+| `envsdk/github` | GitHub Actions | `GITHUB_TOKEN` |
+| `envsdk/cloudflare` | Cloudflare Workers | `CLOUDFLARE_API_TOKEN` |
+| `envsdk/testing` | In-memory | None |
 
 ```ts
 import { vercel } from "envsdk/vercel"
-import { github } from "envsdk/github"
-import { cloudflare } from "envsdk/cloudflare"
-import { testing } from "envsdk/testing"
 
-// Push/Pull/Diff
 await vercel.push(vars, { token: "...", project: "my-project" })
 const remote = await vercel.pull({ token: "...", project: "my-project" })
 const diffs = vercel.diff(local, remote)
 ```
-
-### CLI
-
-```sh
-# Validate current environment
-npx envsdk validate --schema env.config.ts
-
-# Push .env to Vercel
-npx envsdk push vercel --project my-project --env .env
-
-# Pull from GitHub Variables
-npx envsdk pull github --repo owner/repo --format env -o .env
-
-# Diff local vs platform
-npx envsdk diff vercel --project my-project
-
-# Dry run before pushing
-npx envsdk push vercel --project my-project --dry-run
-```
-
-## Adapters
-
-| Entry point | Platform | Auth |
-|-------------|----------|------|
-| `envsdk/vercel` | Vercel | `VERCEL_TOKEN` or `--token` |
-| `envsdk/github` | GitHub Actions | `GITHUB_TOKEN` or `--token` |
-| `envsdk/cloudflare` | Cloudflare Workers | `CLOUDFLARE_API_TOKEN` |
-| `envsdk/testing` | In-memory | None |
 
 ## Development
 

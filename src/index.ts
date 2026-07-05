@@ -7,6 +7,9 @@ import { envString, envNumber, envBoolean, envEnum, envJson, envUrl, envEmail } 
 export type { EnvSpec, EnvParseOptions, EnvValidationError as EnvValidationErrorType, EnvSafeResult, EnvSafeError, InferSchemaType } from "./types.js";
 export { EnvValidationError } from "./errors.js";
 
+/**
+ * Load environment variables from process.env, .env file, or mock env.
+ */
 function loadEnv(options?: EnvParseOptions): Record<string, string> {
   if (options?.env !== undefined) {
     return Object.fromEntries(
@@ -16,6 +19,9 @@ function loadEnv(options?: EnvParseOptions): Record<string, string> {
   return { ...process.env, ...dotenv() } as Record<string, string>;
 }
 
+/**
+ * Validate environment variables against a schema. Throws on error.
+ */
 function validateFn<T extends Record<string, EnvSpec<any>>>(
   schema: T,
   options?: EnvParseOptions
@@ -40,6 +46,9 @@ function validateFn<T extends Record<string, EnvSpec<any>>>(
   return result as InferSchemaType<T>;
 }
 
+/**
+ * Validate environment variables against a schema. Returns result object instead of throwing.
+ */
 function safeValidateFn<T extends Record<string, EnvSpec<any>>>(
   schema: T,
   options?: EnvParseOptions
@@ -67,6 +76,19 @@ function safeValidateFn<T extends Record<string, EnvSpec<any>>>(
   return { success: true as const, data: result as InferSchemaType<T>, errors: [] };
 }
 
+/**
+ * Type-safe environment variable validator and schema builder.
+ *
+ * @example
+ * ```ts
+ * import { env } from "envsdk"
+ *
+ * const config = env.validate({
+ *   PORT: env.number().default(3000),
+ *   NODE_ENV: env.enum(["dev", "prod"] as const),
+ * })
+ * ```
+ */
 export const env = {
   string: envString,
   number: envNumber,
