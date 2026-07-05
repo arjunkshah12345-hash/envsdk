@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Platform Adapters - envsdk: Sync Env Vars Anywhere</title>
+<meta name="description" content="Push and pull environment variables to Vercel, GitHub Actions, and Cloudflare Workers using envsdk platform adapters." />
+<link rel="canonical" href="https://envsdk.vercel.app/adapters" />
+<link rel="icon" type="image/png" href="/envsdklogo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,510;14..32,590&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-family:'Inter',sans-serif;background:#08090a;color:#f7f8f8;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{overflow-x:hidden}
+a{color:#d0d6e0;text-decoration:none;transition:color .2s}
+a:hover{color:#f7f8f8}
+nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.04)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:13px;font-weight:510;color:#8a8f98}
+.nav-links a:hover{color:#f7f8f8}
+.logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:510;color:#f7f8f8}
+.logo img{width:20px;height:20px;border-radius:4px}
+.hero{max-width:1000px;margin:0 auto;padding:60px 24px 0;text-align:center}
+.hero h1{font-size:44px;font-weight:510;letter-spacing:-.9px;color:#f7f8f8;margin-bottom:10px}
+.hero h1 .a{color:#5e6ad2}
+.hero p{font-size:16px;color:#8a8f98;max-width:500px;margin:0 auto}
+.content{max-width:1000px;margin:0 auto;padding:40px 24px 80px}
+.section{margin-bottom:44px}
+.section h2{font-size:22px;font-weight:510;color:#f7f8f8;margin-bottom:18px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.platform-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+.platform-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:24px;text-align:center}
+.platform-card .icon{font-size:28px;margin-bottom:8px}
+.platform-card h3{font-size:15px;font-weight:590;color:#f7f8f8;margin-bottom:3px}
+.platform-card p{font-size:12px;color:#62666d;line-height:1.4}
+.platform-card .entry{font-family:'JetBrains Mono',monospace;font-size:10px;color:#5e6ad2;background:rgba(94,106,210,.06);padding:3px 7px;border-radius:4px;margin-top:7px;display:inline-block}
+.code-block{background:#0d0d0d;border:1px solid rgba(255,255,255,.06);border-radius:8px;overflow:hidden;margin:12px 0 20px}
+.code-bar{display:flex;align-items:center;gap:5px;padding:7px 12px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.04)}
+.code-bar .dot{width:8px;height:8px;border-radius:50%}
+.code-bar .lang{font-size:10px;color:rgba(255,255,255,.15);margin-left:6px;font-family:'JetBrains Mono',monospace}
+.code-block pre{padding:14px 16px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.6;color:#d0d6e0;tab-size:2}
+.code-block pre .k{color:#5e6ad2;font-weight:500}
+.code-block pre .s{color:#27c93f}
+.code-block pre .c{color:rgba(255,255,255,.2);font-style:italic}
+.code-block pre .n{color:#ffbd2e}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0 20px;font-size:13px}
+table th{text-align:left;padding:8px 12px;font-weight:510;color:#d0d6e0;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.08)}
+table td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.04);color:#b0b6c0}
+table td code{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(94,106,210,.08);color:#5e6ad2;padding:1px 4px;border-radius:3px}
+footer{padding:24px;border-top:1px solid rgba(255,255,255,.04);text-align:center}
+footer p{font-size:11px;color:#62666d}
+@media(max-width:800px){.platform-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.hero h1{font-size:30px}.nav-links a:not(.logo):not(.nav-cta){display:none}.platform-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="/" class="logo"><img src="/envsdklogo.png" alt="envsdk" /> envsdk</a><div class="nav-links"><a href="/">Home</a><a href="/docs">Docs</a><a href="/features">Features</a><a href="/quickstart">Quickstart</a><a href="/adapters">Adapters</a><a href="/changelog">Changelog</a><a href="https://gitlab.com/arjunkshah/envsdk" target="_blank">GitLab</a><a href="/#install" class="nav-cta">Get Started</a></div></div></nav>
+
+<section class="hero"><h1>Platform <span class="a">Adapters</span></h1><p>Sync environment variables between your local .env and the platforms you use every day.</p></section>
+
+<div class="content">
+  <div class="platform-grid">
+    <div class="platform-card"><div class="icon">&#9650;</div><h3>Vercel</h3><p>Project environment variables, preview & production</p><span class="entry">envsdk/vercel</span></div>
+    <div class="platform-card"><div class="icon">&#9670;</div><h3>GitHub Actions</h3><p>Repository variables & encrypted secrets</p><span class="entry">envsdk/github</span></div>
+    <div class="platform-card"><div class="icon">&#9729;</div><h3>Cloudflare Workers</h3><p>Worker secrets & environment variables</p><span class="entry">envsdk/cloudflare</span></div>
+    <div class="platform-card"><div class="icon">&#129514;</div><h3>Testing</h3><p>In-memory store for tests & CI</p><span class="entry">envsdk/testing</span></div>
+  </div>
+
+  <h2 style="font-size:22px;font-weight:510;color:#f7f8f8;margin-bottom:12px">Installation</h2>
+  <p style="font-size:14px;color:#b0b6c0;line-height:1.65;margin-bottom:14px">Platform adapters are included with envsdk. Import the adapter you need:</p>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">typescript</span></div>
+  <pre><span class="k">import</span> { vercel } <span class="k">from</span> <span class="s">"envsdk/vercel"</span>
+<span class="k">import</span> { github } <span class="k">from</span> <span class="s">"envsdk/github"</span>
+<span class="k">import</span> { cloudflare } <span class="k">from</span> <span class="s">"envsdk/cloudflare"</span>
+<span class="k">import</span> { testing, resetTestingEnv } <span class="k">from</span> <span class="s">"envsdk/testing"</span></pre>
+  </div>
+
+  <h2 style="font-size:22px;font-weight:510;color:#f7f8f8;margin:28px 0 12px">Vercel Adapter</h2>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">typescript</span></div>
+  <pre><span class="k">import</span> { vercel } <span class="k">from</span> <span class="s">"envsdk/vercel"</span>
+
+<span class="c">// Push env vars to Vercel project</span>
+<span class="k">await</span> vercel.push(
+  { DATABASE_URL: <span class="s">"https://db.example.com"</span>, PORT: <span class="s">"3000"</span> },
+  { token: process.env.VERCEL_TOKEN, project: <span class="s">"my-project"</span> }
+)
+
+<span class="c">// Pull env vars from Vercel</span>
+<span class="k">const</span> vars = <span class="k">await</span> vercel.pull({
+  token: process.env.VERCEL_TOKEN,
+  project: <span class="s">"my-project"</span>
+})
+
+<span class="c">// Diff local vs remote</span>
+<span class="k">const</span> diffs = vercel.diff(localVars, remoteVars)</pre>
+  </div>
+
+  <h2 style="font-size:22px;font-weight:510;color:#f7f8f8;margin:28px 0 12px">GitHub Actions Adapter</h2>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">typescript</span></div>
+  <pre><span class="k">import</span> { github } <span class="k">from</span> <span class="s">"envsdk/github"</span>
+
+<span class="c">// Push to GitHub repository</span>
+<span class="k">await</span> github.push(
+  { API_KEY: <span class="s">"sk-123"</span>, NODE_ENV: <span class="s">"production"</span> },
+  { token: process.env.GITHUB_TOKEN, repo: <span class="s">"owner/repo"</span> }
+)</pre>
+  </div>
+  <p style="font-size:14px;color:#b0b6c0;line-height:1.65">Requires a token with <code style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5e6ad2;background:rgba(94,106,210,.08);padding:1px 4px;border-radius:3px">repo</code> scope for variables, or <code style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5e6ad2;background:rgba(94,106,210,.08);padding:1px 4px;border-radius:3px">repo + workflow</code> for secrets.</p>
+
+  <h2 style="font-size:22px;font-weight:510;color:#f7f8f8;margin:28px 0 12px">Cloudflare Worker Adapter</h2>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">typescript</span></div>
+  <pre><span class="k">import</span> { cloudflare } <span class="k">from</span> <span class="s">"envsdk/cloudflare"</span>
+
+<span class="k">await</span> cloudflare.push(
+  { DATABASE_URL: <span class="s">"https://db.example.com"</span> },
+  {
+    token: process.env.CLOUDFLARE_API_TOKEN,
+    accountId: <span class="s">"your-account-id"</span>,
+    scriptName: <span class="s">"my-worker"</span>
+  }
+)</pre>
+  </div>
+  <p style="font-size:14px;color:#b0b6c0;line-height:1.65">Requires an API token with <code style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5e6ad2;background:rgba(94,106,210,.08);padding:1px 4px;border-radius:3px">Workers Scripts:Edit</code> permission.</p>
+
+  <h2 style="font-size:22px;font-weight:510;color:#f7f8f8;margin:28px 0 12px">Testing Adapter</h2>
+  <p style="font-size:14px;color:#b0b6c0;line-height:1.65;margin-bottom:14px">The built-in in-memory adapter is perfect for tests and CI — no API keys or network calls needed:</p>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">typescript</span></div>
+  <pre><span class="k">import</span> { testing, resetTestingEnv } <span class="k">from</span> <span class="s">"envsdk/testing"</span>
+
+<span class="c">// Push to in-memory store</span>
+<span class="k">await</span> testing.push({ FOO: <span class="s">"bar"</span> }, { session: <span class="s">"test-1"</span> })
+
+<span class="c">// Pull from store</span>
+<span class="k">const</span> vars = <span class="k">await</span> testing.pull({ session: <span class="s">"test-1"</span> })
+<span class="c">// { FOO: "bar" }</span>
+
+<span class="c">// Reset between tests</span>
+resetTestingEnv()</pre>
+  </div>
+</div>
+
+<footer><p>envsdk - MIT - <a href="https://gitlab.com/arjunkshah/envsdk">GitLab</a> - <a href="/">Home</a> - <a href="/docs">Docs</a></p></footer>
+</body>
+</html>

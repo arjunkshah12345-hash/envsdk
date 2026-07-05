@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Changelog - envsdk Release Notes</title>
+<meta name="description" content="envsdk changelog and release notes. Track all versions, features, and changes." />
+<link rel="canonical" href="https://envsdk.vercel.app/changelog" />
+<link rel="icon" type="image/png" href="/envsdklogo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,510;14..32,590&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-family:'Inter',sans-serif;background:#08090a;color:#f7f8f8;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{overflow-x:hidden}
+a{color:#d0d6e0;text-decoration:none;transition:color .2s}
+a:hover{color:#f7f8f8}
+nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.04)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:13px;font-weight:510;color:#8a8f98}
+.nav-links a:hover{color:#f7f8f8}
+.logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:510;color:#f7f8f8}
+.logo img{width:20px;height:20px;border-radius:4px}
+.hero{max-width:800px;margin:0 auto;padding:60px 24px 0;text-align:center}
+.hero h1{font-size:44px;font-weight:510;letter-spacing:-.9px;color:#f7f8f8;margin-bottom:10px}
+.hero h1 .a{color:#5e6ad2}
+.hero p{font-size:16px;color:#8a8f98}
+.content{max-width:700px;margin:0 auto;padding:40px 24px 80px}
+.release{margin-bottom:32px;padding:24px;background:rgba(255,255,255,.015);border:1px solid rgba(255,255,255,.05);border-radius:10px}
+.release-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.release-version{font-size:18px;font-weight:590;color:#f7f8f8}
+.release-date{font-size:12px;color:#62666d;font-family:'JetBrains Mono',monospace}
+.release-tag{font-size:9px;font-weight:590;padding:3px 8px;border-radius:4px;background:rgba(39,201,63,.1);color:#27c93f;text-transform:uppercase;letter-spacing:.05em}
+.release ul{padding-left:18px}
+.release li{font-size:13px;line-height:1.6;color:#b0b6c0;margin-bottom:4px}
+.release li::marker{color:#5e6ad2}
+.initial{text-align:center;padding:28px;background:rgba(94,106,210,.04);border:1px solid rgba(94,106,210,.1);border-radius:10px;margin-bottom:32px}
+.initial h3{font-size:17px;font-weight:510;color:#f7f8f8;margin-bottom:6px}
+.initial p{font-size:13px;color:#8a8f98}
+footer{padding:24px;border-top:1px solid rgba(255,255,255,.04);text-align:center}
+footer p{font-size:11px;color:#62666d}
+@media(max-width:640px){.hero h1{font-size:30px}.nav-links a:not(.logo):not(.nav-cta){display:none}}
+</style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="/" class="logo"><img src="/envsdklogo.png" alt="envsdk" /> envsdk</a><div class="nav-links"><a href="/">Home</a><a href="/docs">Docs</a><a href="/features">Features</a><a href="/quickstart">Quickstart</a><a href="/adapters">Adapters</a><a href="/changelog">Changelog</a><a href="https://gitlab.com/arjunkshah/envsdk" target="_blank">GitLab</a><a href="/#install" class="nav-cta">Get Started</a></div></div></nav>
+
+<section class="hero"><h1>Changelog</h1><p>Release notes and version history for envsdk.</p></section>
+
+<div class="content">
+  <div class="initial">
+    <h3>Initial Release &checkmark;</h3>
+    <p>envsdk 0.1.0 is the first public release. MIT licensed. <a href="https://en.wikipedia.org/wiki/semantic_versioning" target="_blank" style="color:#5e6ad2">Semantic versioning</a>.</p>
+  </div>
+
+  <div class="release">
+    <div class="release-header">
+      <span class="release-version">v0.1.0</span>
+      <span class="release-date">2026-07-05</span>
+      <span class="release-tag">initial</span>
+    </div>
+    <ul>
+      <li>Schema builders: <code>string</code>, <code>number</code>, <code>boolean</code>, <code>enum</code>, <code>json</code></li>
+      <li>Modifiers: <code>optional</code>, <code>default</code>, <code>secret</code>, <code>pattern</code>, <code>transform</code>, <code>description</code></li>
+      <li>Validation: <code>env.validate</code>, <code>env.safeValidate</code></li>
+      <li>CLI: <code>validate</code>, <code>push</code>, <code>pull</code>, <code>diff</code></li>
+      <li>Platform adapters: Vercel, GitHub Actions, Cloudflare Workers, Testing</li>
+      <li>100% TypeScript with full type inference</li>
+      <li>Zero additional configuration required</li>
+    </ul>
+  </div>
+</div>
+
+<footer><p>envsdk - MIT - <a href="https://gitlab.com/arjunkshah/envsdk">GitLab</a> - <a href="/">Home</a> - <a href="/docs">Docs</a></p></footer>
+</body>
+</html>

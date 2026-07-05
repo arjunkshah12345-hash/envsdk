@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Features - envsdk: Type-safe Environment Variable SDK</title>
+<meta name="description" content="Explore all envsdk features: schema builders, validation, CLI commands, and platform adapters for environment variable management." />
+<link rel="canonical" href="https://envsdk.vercel.app/features" />
+<link rel="icon" type="image/png" href="/envsdklogo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,510;14..32,590&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-family:'Inter',sans-serif;background:#08090a;color:#f7f8f8;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{overflow-x:hidden}
+a{color:#d0d6e0;text-decoration:none;transition:color .2s}
+a:hover{color:#f7f8f8}
+nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.04)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:13px;font-weight:510;color:#8a8f98}
+.nav-links a:hover{color:#f7f8f8}
+.logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:510;color:#f7f8f8}
+.logo img{width:20px;height:20px;border-radius:4px}
+.hero{max-width:1000px;margin:0 auto;padding:60px 24px 0;text-align:center}
+.hero h1{font-size:48px;font-weight:510;letter-spacing:-1px;color:#f7f8f8;margin-bottom:10px}
+.hero h1 .a{color:#5e6ad2}
+.hero p{font-size:16px;color:#8a8f98;max-width:500px;margin:0 auto}
+.content{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
+.section{margin-bottom:44px}
+.section h2{font-size:22px;font-weight:510;color:#f7f8f8;margin-bottom:18px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:28px;transition:background .2s,border-color .2s,transform .15s}
+.card:hover{background:rgba(255,255,255,.04);border-color:rgba(94,106,210,.15);transform:translateY(-2px)}
+.card-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:10px}
+.card h3{font-size:15px;font-weight:590;color:#f7f8f8;margin-bottom:6px}
+.card p{font-size:13px;line-height:1.55;color:#8a8f98}
+.card .tag{display:inline-block;font-size:10px;font-weight:510;padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono',monospace;margin-top:8px}
+.cta{text-align:center;padding:40px;background:rgba(94,106,210,.04);border:1px solid rgba(94,106,210,.1);border-radius:12px;margin-top:28px}
+.cta h3{font-size:20px;font-weight:510;color:#f7f8f8;margin-bottom:8px}
+.cta p{font-size:13px;color:#8a8f98;margin-bottom:16px}
+.btn{display:inline-block;background:#5e6ad2;color:#fff!important;padding:9px 18px;border-radius:6px;font-size:14px;font-weight:510;transition:background .2s}
+.btn:hover{background:#6f7bdf}
+footer{padding:24px;border-top:1px solid rgba(255,255,255,.04);text-align:center}
+footer p{font-size:11px;color:#62666d}
+@media(max-width:640px){.hero h1{font-size:32px}.grid{grid-template-columns:1fr}.nav-links a:not(.logo):not(.nav-cta){display:none}}
+</style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="/" class="logo"><img src="/envsdklogo.png" alt="envsdk" /> envsdk</a><div class="nav-links"><a href="/">Home</a><a href="/docs">Docs</a><a href="/features">Features</a><a href="/quickstart">Quickstart</a><a href="/adapters">Adapters</a><a href="/changelog">Changelog</a><a href="https://gitlab.com/arjunkshah/envsdk" target="_blank">GitLab</a><a href="/#install" class="nav-cta">Get Started</a></div></div></nav>
+
+<section class="hero"><h1>All <span class="a">Features</span></h1><p>Everything envsdk offers — from schema builders to platform sync, all in one CLI.</p></section>
+
+<div class="content">
+  <div class="section">
+    <h2>Schema Builders</h2>
+    <div class="grid">
+      <div class="card"><div class="card-icon" style="background:rgba(94,106,210,.1);color:#5e6ad2">S</div><h3>env.string()</h3><p>Accepts any string. Chain .url(), .email(), .pattern(), .min(), .max() for enhanced validation.</p><span class="tag" style="background:rgba(94,106,210,.1);color:#5e6ad2">env.string().url()</span></div>
+      <div class="card"><div class="card-icon" style="background:rgba(39,201,63,.1);color:#27c93f">#</div><h3>env.number()</h3><p>Parses string input to number. Supports .default() for fallback values.</p><span class="tag" style="background:rgba(39,201,63,.1);color:#27c93f">env.number().default(3000)</span></div>
+      <div class="card"><div class="card-icon" style="background:rgba(255,189,46,.1);color:#ffbd2e">Y</div><h3>env.boolean()</h3><p>Parses true/false/1/0/yes/no into proper boolean values.</p><span class="tag" style="background:rgba(255,189,46,.1);color:#ffbd2e">env.boolean()</span></div>
+      <div class="card"><div class="card-icon" style="background:rgba(94,106,210,.1);color:#5e6ad2">E</div><h3>env.enum()</h3><p>Restrict to specific string values. Types are inferred automatically.</p><span class="tag" style="background:rgba(94,106,210,.1);color:#5e6ad2">env.enum(["dev","prod"] as const)</span></div>
+      <div class="card"><div class="card-icon" style="background:rgba(255,255,255,.05);color:#8a8f98">{}</div><h3>env.json()</h3><p>Parse JSON strings into typed objects with generics.</p><span class="tag" style="background:rgba(255,255,255,.05);color:#8a8f98">env.json&lt;Config&gt;()</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>CLI Commands</h2>
+    <div class="grid">
+      <a href="/validate" class="card" style="text-decoration:none;color:inherit;display:block"><div class="card-icon" style="background:rgba(39,201,63,.1);color:#27c93f">&#10003;</div><h3>validate</h3><p>Catch missing vars and type mismatches before your app boots. Clear, structured error messages.</p><span class="tag" style="background:rgba(39,201,63,.1);color:#27c93f">npx envsdk validate</span></a>
+      <a href="/diff" class="card" style="text-decoration:none;color:inherit;display:block"><div class="card-icon" style="background:rgba(255,189,46,.1);color:#ffbd2e">&#8800;</div><h3>diff</h3><p>Compare local .env with remote platform variables. See exactly what changed before you push.</p><span class="tag" style="background:rgba(255,189,46,.1);color:#ffbd2e">npx envsdk diff vercel</span></a>
+      <a href="/push" class="card" style="text-decoration:none;color:inherit;display:block"><div class="card-icon" style="background:rgba(94,106,210,.1);color:#5e6ad2">&#8593;</div><h3>push</h3><p>Deploy env vars to Vercel, GitHub Actions, or Cloudflare Workers. Dry-run mode included.</p><span class="tag" style="background:rgba(94,106,210,.1);color:#5e6ad2">npx envsdk push vercel</span></a>
+      <a href="/pull" class="card" style="text-decoration:none;color:inherit;display:block"><div class="card-icon" style="background:rgba(255,255,255,.05);color:#8a8f98">&#8595;</div><h3>pull</h3><p>Fetch env vars from any platform. Supports env, JSON, and shell export formats.</p><span class="tag" style="background:rgba(255,255,255,.05);color:#8a8f98">npx envsdk pull vercel</span></a>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Modifiers</h2>
+    <div class="grid">
+      <div class="card"><h3>.optional()</h3><p>Makes a field not required. Returns T | undefined.</p></div>
+      <div class="card"><h3>.default()</h3><p>Sets a fallback value. Implies .optional().</p></div>
+      <div class="card"><h3>.secret()</h3><p>Redacts values in CLI output and diffs. Shows &#8226;&#8226;&#8226;&#8226;&#8226;&#8226; instead of the value.</p></div>
+      <div class="card"><h3>.pattern()</h3><p>Validates raw string against a regex before coercion.</p></div>
+      <div class="card"><h3>.transform()</h3><p>Applies transformations like .trim() or .toLowerCase().</p></div>
+      <div class="card"><h3>.description()</h3><p>Attaches a human-readable label for CLI output.</p></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h3>Ready to get started?</h3>
+    <p>Install envsdk in seconds and define your first schema.</p>
+    <a href="/quickstart" class="btn">View Quickstart Guide</a>
+  </div>
+</div>
+
+<footer><p>envsdk - MIT - <a href="https://gitlab.com/arjunkshah/envsdk">GitLab</a> - <a href="/">Home</a> - <a href="/docs">Docs</a></p></footer>
+</body>
+</html>
