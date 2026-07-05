@@ -59,11 +59,23 @@
     "env",
     "environment",
     "variables",
+    "environment variables",
+    "env vars",
+    "envsdk",
     "validation",
+    "env validation",
+    "type-safe",
     "typescript",
     "sdk",
+    "environment variable sdk",
     "vercel",
     "github-actions",
-    "cloudflare"
+    "cloudflare",
+    "dotenv",
+    "env file",
+    "configuration",
+    "secrets",
+    "env schema",
+    "process.env"
   ]
 }
