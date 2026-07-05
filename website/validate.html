@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>env.validate() - Startup Validation | envsdk</title>
+<meta name="description" content="Validate environment variables at startup with envsdk. Type-safe schema validators catch missing vars and type mismatches before your app boots." />
+<link rel="canonical" href="https://envsdk.vercel.app/validate" />
+<link rel="icon" type="image/png" href="/envsdklogo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,510;14..32,590&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-family:'Inter',sans-serif;background:#08090a;color:#f7f8f8;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{overflow-x:hidden}
+a{color:#d0d6e0;text-decoration:none;transition:color .2s}
+a:hover{color:#f7f8f8}
+nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.04)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:13px;font-weight:510;color:#8a8f98}
+.nav-links a:hover{color:#f7f8f8}
+.logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:510;color:#f7f8f8}
+.logo img{width:20px;height:20px;border-radius:4px}
+.hero{max-width:1000px;margin:0 auto;padding:60px 24px 0;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(39,201,63,.1);border:1px solid rgba(39,201,63,.15);padding:4px 10px;border-radius:4px;font-size:11px;color:#27c93f;font-family:'JetBrains Mono',monospace;margin-bottom:14px}
+.hero h1{font-size:52px;font-weight:510;line-height:1.05;letter-spacing:-1.2px;color:#f7f8f8;margin-bottom:10px}
+.hero h1 .accent{color:#27c93f}
+.hero p{font-size:16px;font-weight:400;line-height:1.6;color:#8a8f98;max-width:480px;margin:0 auto 28px}
+.video-wrap{max-width:880px;margin:0 auto 60px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.06);background:#0a0a0f}
+.video-wrap video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.video-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.04)}
+.video-bar .dot{width:10px;height:10px;border-radius:50%}
+.video-bar .dot.r{background:#ff5f56}
+.video-bar .dot.y{background:#ffbd2e}
+.video-bar .dot.g{background:#27c93f}
+.video-bar .title{font-size:11px;color:rgba(255,255,255,.15);margin-left:8px;font-family:'JetBrains Mono',monospace}
+.content{max-width:800px;margin:0 auto;padding:0 24px 80px}
+.content h2{font-size:22px;font-weight:510;color:#f7f8f8;margin-top:44px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.content h3{font-size:17px;font-weight:510;color:#f7f8f8;margin-top:28px;margin-bottom:8px}
+.content p{font-size:14px;line-height:1.65;color:#b0b6c0;margin-bottom:14px}
+.content p code{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(94,106,210,.1);color:#5e6ad2;padding:1px 5px;border-radius:3px}
+.content ul{padding-left:20px;margin-bottom:14px;font-size:14px;line-height:1.65;color:#b0b6c0}
+.content li{margin-bottom:4px}
+.code-block{background:#0d0d0d;border:1px solid rgba(255,255,255,.06);border-radius:8px;margin:14px 0 20px;overflow:hidden}
+.code-bar{display:flex;align-items:center;gap:5px;padding:7px 12px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.04)}
+.code-bar .dot{width:8px;height:8px;border-radius:50%}
+.code-bar .lang{font-size:10px;color:rgba(255,255,255,.15);margin-left:6px;font-family:'JetBrains Mono',monospace}
+.code-block pre{padding:14px 16px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.6;color:#d0d6e0;tab-size:2}
+.code-block pre .k{color:#5e6ad2;font-weight:500}
+.code-block pre .s{color:#27c93f}
+.code-block pre .c{color:rgba(255,255,255,.2);font-style:italic}
+.code-block pre .n{color:#ffbd2e}
+.tag{display:inline-block;font-size:10px;font-weight:510;padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono',monospace;margin-right:4px}
+.tag.ts{background:rgba(94,106,210,.12);color:#5e6ad2}
+.tag.cli{background:rgba(39,201,63,.1);color:#27c93f}
+footer{padding:24px;border-top:1px solid rgba(255,255,255,.04);text-align:center}
+footer p{font-size:11px;color:#62666d}
+footer a{color:#8a8f98}
+@media(max-width:640px){.hero h1{font-size:32px}.nav-links a:not(.logo):not(.nav-cta){display:none}}
+</style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="/" class="logo"><img src="/envsdklogo.png" alt="envsdk" /> envsdk</a><div class="nav-links"><a href="/">Home</a><a href="/docs">Docs</a><a href="/validate">Validate</a><a href="/#features">Features</a><a href="/#faq">FAQ</a><a href="https://gitlab.com/arjunkshah/envsdk" target="_blank">GitLab</a><a href="/#install" class="nav-cta">Get Started</a></div></div></nav>
+
+<section class="hero">
+  <div class="hero-badge">$ npx envsdk validate --schema env.config.ts</div>
+  <h1>env.<span class="accent">validate</span>()</h1>
+  <p>Catch environment variable errors at startup — before they hit production. Type-safe, configurable, and clear error messages.</p>
+</section>
+
+<div class="video-wrap">
+  <div class="video-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">envsdk — validate (12s)</span></div>
+  <video autoplay muted loop playsinline poster="/videos/feature-validate-poster.jpg"><source src="/videos/feature-validate.mp4" type="video/mp4" /></video>
+</div>
+
+<div class="content">
+  <h2>Overview</h2>
+  <p><code>env.validate()</code> is the core validation function in envsdk. Pass your schema and it validates every variable against its type definition. If anything is missing, wrong type, or fails validation — it throws a clear, structured error before your app boots.</p>
+
+  <h2>Schema Definition</h2>
+  <p>Define your environment variables as a typed schema using envsdk's schema builders:</p>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">typescript</span></div>
+  <pre><span class="k">import</span> { env } <span class="k">from</span> <span class="s">"envsdk"</span>;
+
+<span class="k">const</span> schema = {
+  DATABASE_URL: <span class="k">env.string().url()</span>,
+  PORT: <span class="k">env.number().default(3000)</span>,
+  NODE_ENV: <span class="k">env.enum</span>(["dev", "staging", "prod"] <span class="k">as const</span>),
+  API_KEY: <span class="k">env.string().secret()</span>,
+  REDIS_CONFIG: <span class="k">env.json</span>&lt;{ host: string; port: number }&gt;(),
+  LOG_LEVEL: <span class="k">env.enum</span>(["debug", "info", "warn", "error"] <span class="k">as const</span>)
+    .default(<span class="s">"info"</span>),
+};
+
+<span class="k">export default</span> schema;</pre>
+  </div>
+
+  <h2>Available Validators</h2>
+  <ul>
+    <li><code>env.string()</code> — accepts any string; chain <code>.url()</code>, <code>.email()</code>, <code>.pattern()</code>, <code>.min()</code>, <code>.max()</code></li>
+    <li><code>env.number()</code> — parses "42" → 42; accepts <code>.default()</code></li>
+    <li><code>env.boolean()</code> — parses "true"/"1"/"yes" → true; "false"/"0"/"no" → false</li>
+    <li><code>env.enum()</code> — restricts to specific string values; types inferred</li>
+    <li><code>env.json()</code> — parses JSON strings; accepts generic type parameter</li>
+  </ul>
+
+  <h2>CLI Usage</h2>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">bash</span></div>
+  <pre><span class="c"># Validate using default schema path</span>
+npx envsdk validate
+
+<span class="c"># Specify custom schema path</span>
+npx envsdk validate --schema env.config.ts
+
+<span class="c"># Include a .env file</span>
+npx envsdk validate --env .env --schema env.config.ts
+
+<span class="c"># Strict mode — fail on warnings</span>
+npx envsdk validate --strict</pre>
+  </div>
+
+  <h2>API Usage</h2>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">typescript</span></div>
+  <pre><span class="k">import</span> { env } <span class="k">from</span> <span class="s">"envsdk"</span>;
+<span class="k">import</span> schema <span class="k">from</span> <span class="s">"./env.config.js"</span>;
+
+<span class="c">// Throws on validation errors (recommended for startup)</span>
+<span class="k">const</span> config = <span class="k">env.validate(schema)</span>;
+<span class="c">// config is fully typed: { DATABASE_URL: string; PORT: number; ... }</span>
+
+<span class="c">// Safe validate — returns errors without throwing</span>
+<span class="k">const</span> result = <span class="k">env.safeValidate(schema)</span>;
+<span class="k">if</span> (!result.success) {
+  <span class="k">for</span> (<span class="k">const</span> err of result.errors) {
+    console.error(<span class="s">`${err.key}: ${err.message}`</span>);
+  }
+}</pre>
+  </div>
+
+  <h2>Type Inference</h2>
+  <p>The full power of envsdk is automatic type inference. Your schema becomes the source of truth for TypeScript types:</p>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">typescript</span></div>
+  <pre><span class="k">const</span> config = <span class="k">env.validate(schema)</span>;
+<span class="c">//    ^? {</span>
+<span class="c">//         DATABASE_URL: string</span>
+<span class="c">//         PORT: number</span>
+<span class="c">//         NODE_ENV: "dev" | "staging" | "prod"</span>
+<span class="c">//         API_KEY: string</span>
+<span class="c">//         REDIS_CONFIG: { host: string; port: number }</span>
+<span class="c">//         LOG_LEVEL: "debug" | "info" | "warn" | "error"</span>
+<span class="c">//       }</span></pre>
+  </div>
+
+  <h2>Error Handling</h2>
+  <p>Validation errors include the variable name and a descriptive message:</p>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">typescript</span></div>
+  <pre><span class="k">try</span> {
+  <span class="k">env.validate(schema)</span>;
+} <span class="k">catch</span> (err) {
+  <span class="k">if</span> (err <span class="k">instanceof</span> EnvValidationError) {
+    <span class="c">// err.errors: [{ key: "DATABASE_URL", message: "Required but not set" }]</span>
+    <span class="c">// err.message: formatted multi-line string</span>
+  }
+}</pre>
+  </div>
+</div>
+
+<footer><p>envsdk - MIT - <a href="https://gitlab.com/arjunkshah/envsdk">GitLab</a> - <a href="/">Home</a> - <a href="/docs">Docs</a></p></footer>
+</body>
+</html>

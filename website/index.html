@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>envsdk — Type-safe Environment Variable SDK for TypeScript</title>
+<title>envsdk - Type-safe Environment Variable SDK for TypeScript</title>
 <meta name="description" content="envsdk is a type-safe environment variable SDK for TypeScript. Define a schema, validate at startup, and push env vars to Vercel, GitHub Actions, and Cloudflare Workers." />
 <meta name="keywords" content="envsdk, environment variable sdk, type-safe environment variables, env var validation, typescript env vars, validate environment variables, env schema, dotenv alternative, vercel env vars, github actions variables, cloudflare secrets" />
 <link rel="canonical" href="https://envsdk.vercel.app" />
-<meta property="og:title" content="envsdk — Type-safe environment variables for TypeScript" />
+<meta property="og:title" content="envsdk - Type-safe environment variables for TypeScript" />
 <meta property="og:description" content="Define a schema, validate at startup, push to any platform. TypeScript types fall out for free." />
 <meta property="og:image" content="/social-preview.png" />
 <meta property="og:image:width" content="1200" />
@@ -22,7 +22,7 @@
 <meta name="google-site-verification" content="5fS7lu4bzyPhD6E1_m2VwO3vDDSXhF5gNCRTk6dxilo" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,510;14..32,590&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,510;14..32,590&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,7 +71,7 @@
     "name": "Can envsdk sync environment variables to Vercel?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, envsdk has a dedicated Vercel adapter. You can push your local .env to a Vercel project, pull existing env vars from Vercel, and diff local vs remote variables — all from the CLI."
+      "text": "Yes, envsdk has a dedicated Vercel adapter. You can push your local .env to a Vercel project, pull existing env vars from Vercel, and diff local vs remote variables - all from the CLI."
     }
   }, {
     "@type": "Question",
@@ -94,68 +94,167 @@
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{font-family:'Inter',-apple-system,system-ui,sans-serif;font-feature-settings:'cv01','ss03';background:#08090a;color:#f7f8f8;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth}
 body{overflow-x:hidden}
-a{color:#d0d6e0;text-decoration:none;transition:color .15s}
+a{color:#d0d6e0;text-decoration:none;transition:color .2s ease}
 a:hover{color:#f7f8f8}
 
-nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05)}
+/* Navigation */
+nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.04)}
 .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px}
-.nav-links{display:flex;align-items:center;gap:24px}
-.nav-links a{font-size:13px;font-weight:510;color:#8a8f98;letter-spacing:-.13px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:13px;font-weight:510;color:#8a8f98;letter-spacing:-.1px;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:1px;background:#5e6ad2;transform:scaleX(0);transition:transform .2s ease}
+.nav-links a:hover::after{transform:scaleX(1)}
 .nav-links a:hover{color:#f7f8f8}
-.logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:510;color:#f7f8f8}
-.logo img{width:22px;height:22px;border-radius:4px}
-.nav-cta{background:#5e6ad2;color:#fff!important;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:510;transition:background .15s}
-.nav-cta:hover{background:#828fff!important}
+.logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:510;color:#f7f8f8;letter-spacing:-.2px}
+.logo img{width:20px;height:20px;border-radius:4px}
+.nav-cta{background:#5e6ad2;color:#fff!important;padding:7px 14px;border-radius:6px;font-size:13px;font-weight:510;transition:background .2s,transform .15s}
+.nav-cta:hover{background:#6f7bdf!important;transform:translateY(-1px)}
+.nav-cta::after{display:none!important}
 
-.hero{max-width:1200px;margin:0 auto;padding:140px 24px 100px;text-align:center;position:relative}
-.hero h1{font-size:72px;font-weight:510;line-height:1.05;letter-spacing:-1.584px;color:#f7f8f8;margin-bottom:24px;max-width:900px;margin-left:auto;margin-right:auto}
-.hero p{font-size:18px;font-weight:400;line-height:1.6;color:#8a8f98;letter-spacing:-.165px;max-width:560px;margin:0 auto 48px}
-.hero-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-.btn-primary{background:#5e6ad2;color:#fff;padding:8px 16px;border-radius:6px;font-size:15px;font-weight:510;border:none;cursor:pointer;transition:background .15s;display:inline-flex;align-items:center;gap:6px}
-.btn-primary:hover{background:#828fff}
-.btn-ghost{background:rgba(255,255,255,.02);color:#e2e4e7;border:1px solid rgba(255,255,255,.08);padding:8px 16px;border-radius:6px;font-size:15px;font-weight:510;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
-.btn-ghost:hover{background:rgba(255,255,255,.04)}
+/* Hero */
+.hero{max-width:1200px;margin:0 auto;padding:90px 24px 0;text-align:center;position:relative}
+.hero-glow{position:absolute;width:600px;height:600px;top:-200px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(94,106,210,.06) 0%,transparent 70%);pointer-events:none}
+.hero h1{font-size:64px;font-weight:510;line-height:1.05;letter-spacing:-1.4px;color:#f7f8f8;margin-bottom:16px}
+.hero h1 .accent{color:#5e6ad2;position:relative}
+.hero h1 .accent::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:3px;background:#5e6ad2;border-radius:2px;opacity:.4}
+.hero p{font-size:17px;font-weight:400;line-height:1.6;color:#8a8f98;letter-spacing:-.15px;max-width:480px;margin:0 auto 32px}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:0}
+.btn-primary{background:#5e6ad2;color:#fff;padding:9px 18px;border-radius:6px;font-size:14px;font-weight:510;border:none;cursor:pointer;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary:hover{background:#6f7bdf;transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.03);color:#d0d6e0;border:1px solid rgba(255,255,255,.08);padding:9px 18px;border-radius:6px;font-size:14px;font-weight:510;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-ghost:hover{background:rgba(255,255,255,.06);color:#f7f8f8}
 
-.section{padding:120px 24px 140px;border-bottom:1px solid rgba(255,255,255,.05)}
+/* Video Hero Section */
+.video-hero{max-width:1100px;margin:0 auto;padding:44px 24px 16px;position:relative}
+.video-hero-inner{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.06);background:#0a0a0f;box-shadow:0 20px 80px rgba(0,0,0,.4)}
+.video-hero-inner video{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#0a0a0f;aspect-ratio:16/9}
+@media(prefers-reduced-motion:reduce){.video-hero-inner video{display:none}}
+@media(prefers-reduced-motion:reduce){.video-hero-inner::after{content:'[Terminal demo - video disabled per reduced motion preference]';display:flex;align-items:center;justify-content:center;padding:60px 20px;color:#8a8f98;font-family:'JetBrains Mono',monospace;font-size:12px}}
+.video-hero-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.04)}
+.video-hero-bar .dot{width:10px;height:10px;border-radius:50%}
+.video-hero-bar .dot.r{background:#ff5f56}
+.video-hero-bar .dot.y{background:#ffbd2e}
+.video-hero-bar .dot.g{background:#27c93f}
+.video-hero-bar .title{font-size:11px;color:rgba(255,255,255,.15);margin-left:8px;font-family:'JetBrains Mono',monospace}
+.video-hero-caption{text-align:center;margin-top:10px}
+.video-hero-caption span{font-size:11px;color:rgba(255,255,255,.2);font-family:'JetBrains Mono',monospace;letter-spacing:.05em}
+.video-hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(94,106,210,.1);border:1px solid rgba(94,106,210,.15);padding:4px 10px;border-radius:4px;font-size:11px;color:#5e6ad2;font-weight:510;font-family:'JetBrains Mono',monospace;margin-bottom:14px}
+
+/* Sections */
+.section{padding:90px 24px;border-bottom:1px solid rgba(255,255,255,.04)}
 .section:last-child{border-bottom:none}
 .section-inner{max-width:1200px;margin:0 auto}
-.section-label{font-size:13px;font-weight:590;color:#5e6ad2;letter-spacing:-.13px;margin-bottom:16px;text-transform:uppercase}
-.section h2{font-size:48px;font-weight:510;line-height:1.05;letter-spacing:-1.056px;color:#f7f8f8;margin-bottom:20px}
-.section-desc{font-size:18px;font-weight:400;line-height:1.6;color:#8a8f98;letter-spacing:-.165px;max-width:520px;margin-bottom:64px}
+.section-label{font-size:11px;font-weight:590;color:#5e6ad2;letter-spacing:.12em;margin-bottom:12px;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.section h2{font-size:38px;font-weight:510;line-height:1.1;letter-spacing:-.84px;color:#f7f8f8;margin-bottom:12px}
+.section-desc{font-size:15px;font-weight:400;line-height:1.6;color:#8a8f98;letter-spacing:-.1px;max-width:560px;margin-bottom:48px}
 
-.code-block{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:8px;overflow:hidden;max-width:680px}
-.code-block-header{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.05)}
-.code-block-body{padding:20px 24px;overflow-x:auto}
-.code-block-body pre{font-family:'Berkeley Mono',ui-monospace,SF Mono,Menlo,monospace;font-size:13px;line-height:1.6;color:#d0d6e0}
+/* Feature Demo Grid */
+.feature-demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.feature-demo-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;overflow:hidden;transition:border-color .2s,transform .15s}
+.feature-demo-card:hover{border-color:rgba(94,106,210,.2);transform:translateY(-2px)}
+.feature-demo-video{position:relative}
+.feature-demo-video video{display:block;width:100%;height:auto;max-height:260px;object-fit:contain;background:#0a0a0f;border-bottom:1px solid rgba(255,255,255,.04);aspect-ratio:16/9}
+.feature-demo-video video[data-paused]{opacity:.5;filter:grayscale(.8)}
+.feature-demo-video .play-hint{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;font-size:9px;padding:4px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;pointer-events:none;opacity:0;transition:opacity .2s}
+.feature-demo-card:hover .play-hint{opacity:1}
+.feature-demo-content{padding:18px 22px 22px}
+.feature-demo-content h3{font-size:15px;font-weight:590;color:#f7f8f8;letter-spacing:-.2px;margin-bottom:5px}
+.feature-demo-content p{font-size:13px;font-weight:400;line-height:1.55;color:#8a8f98;letter-spacing:-.1px}
+.feature-demo-content .cmd{font-family:'JetBrains Mono',monospace;font-size:11px;color:#5e6ad2;background:rgba(94,106,210,.06);padding:3px 8px;border-radius:4px;display:inline-block;margin-top:8px}
 
-.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.product-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:28px;transition:background .15s}
-.product-card:hover{background:rgba(255,255,255,.04)}
-.product-card h3{font-size:17px;font-weight:590;color:#f7f8f8;letter-spacing:-.165px;margin-bottom:10px}
-.product-card p{font-size:15px;font-weight:400;line-height:1.6;color:#8a8f98;letter-spacing:-.165px}
+/* Demo Section (full width) */
+.demo-section{padding:90px 24px;border-bottom:1px solid rgba(255,255,255,.04)}
+.demo-section-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.demo-section-content h2{font-size:34px;font-weight:510;line-height:1.1;letter-spacing:-.75px;color:#f7f8f8;margin-bottom:10px}
+.demo-section-content p{font-size:14px;font-weight:400;line-height:1.6;color:#8a8f98;letter-spacing:-.1px;margin-bottom:18px}
+.demo-section-video{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.06);background:#0a0a0f}
+.demo-section-video video{display:block;width:100%;height:auto;object-fit:contain;background:#0a0a0f;aspect-ratio:16/9}
+@media(prefers-reduced-motion:reduce){.demo-section-video video{display:none}}
+@media(prefers-reduced-motion:reduce){.demo-section-video::after{content:'[Demo video disabled]';display:flex;align-items:center;justify-content:center;padding:40px 20px;color:#8a8f98;font-family:'JetBrains Mono',monospace;font-size:11px}}
+.demo-section-video .bar{display:flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.04)}
+.demo-section-video .bar .dot{width:8px;height:8px;border-radius:50%}
+.demo-section-video .bar .dot.r{background:#ff5f56}
+.demo-section-video .bar .dot.y{background:#ffbd2e}
+.demo-section-video .bar .dot.g{background:#27c93f}
+.demo-section-video .bar .title{font-size:10px;color:rgba(255,255,255,.12);margin-left:6px;font-family:'JetBrains Mono',monospace}
 
-.adapters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.adapter-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:24px;text-align:center;transition:background .15s}
-.adapter-card h3{font-size:15px;font-weight:510;color:#f7f8f8;margin-bottom:6px}
-.adapter-card p{font-size:12px;font-weight:400;color:#62666d}
-.adapter-card .entry{font-family:'Berkeley Mono',ui-monospace,SF Mono,Menlo,monospace;font-size:11px;color:#8a8f98;background:rgba(255,255,255,.04);padding:2px 6px;border-radius:4px;margin-top:10px;display:inline-block}
+/* Product Cards */
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.product-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:26px;transition:background .2s,border-color .2s}
+.product-card:hover{background:rgba(255,255,255,.04);border-color:rgba(94,106,210,.15)}
+.product-card h3{font-size:15px;font-weight:590;color:#f7f8f8;letter-spacing:-.18px;margin-bottom:7px}
+.product-card p{font-size:13px;font-weight:400;line-height:1.55;color:#8a8f98;letter-spacing:-.1px}
 
-.faq{max-width:720px;margin:0 auto}
-.faq-item{border-bottom:1px solid rgba(255,255,255,.05);padding:24px 0}
+/* Adapters */
+.adapters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.adapter-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:20px;text-align:center;transition:background .2s,border-color .2s}
+.adapter-card:hover{background:rgba(255,255,255,.04);border-color:rgba(94,106,210,.15)}
+.adapter-card .icon{font-size:22px;margin-bottom:8px;opacity:.6}
+.adapter-card h3{font-size:14px;font-weight:510;color:#f7f8f8;margin-bottom:3px}
+.adapter-card p{font-size:11px;font-weight:400;color:#62666d;line-height:1.4}
+.adapter-card .entry{font-family:'JetBrains Mono',monospace;font-size:10px;color:#5e6ad2;background:rgba(94,106,210,.06);padding:3px 7px;border-radius:4px;margin-top:7px;display:inline-block}
+
+/* FAQ */
+.faq{max-width:660px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.04);padding:20px 0}
 .faq-item:first-child{padding-top:0}
-.faq-question{font-size:17px;font-weight:510;color:#f7f8f8;margin-bottom:10px}
-.faq-answer{font-size:15px;font-weight:400;line-height:1.6;color:#8a8f98}
+.faq-question{font-size:15px;font-weight:510;color:#f7f8f8;margin-bottom:0;letter-spacing:-.1px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.faq-question::after{content:'+';font-size:14px;color:#5e6ad2;transition:transform .2s}
+.faq-item.active .faq-question::after{content:'\u2212'}
+.faq-answer{font-size:13px;font-weight:400;line-height:1.6;color:#8a8f98;margin-top:0}
+.faq-item.active .faq-answer{display:block;margin-top:8px}
+/* JS-free fallback: all answers visible by default */
+.js-mode .faq-answer{display:none}
+.js-mode .faq-item.active .faq-answer{display:block}
 
-.cta-section{text-align:center;padding:120px 24px}
-.cta-section h2{font-size:48px;font-weight:510;line-height:1.05;letter-spacing:-1.056px;color:#f7f8f8;margin-bottom:20px}
-.cta-section p{font-size:18px;font-weight:400;line-height:1.6;color:#8a8f98;letter-spacing:-.165px;max-width:480px;margin:0 auto 40px}
-.cta-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+/* CTA */
+.cta-section{position:relative;text-align:center;padding:90px 24px;max-width:1200px;margin:0 auto}
+.cta-section h2{font-size:34px;font-weight:510;line-height:1.1;letter-spacing:-.75px;color:#f7f8f8;margin-bottom:12px}
+.cta-section p{font-size:14px;font-weight:400;line-height:1.6;color:#8a8f98;letter-spacing:-.1px;max-width:400px;margin:0 auto 28px}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.cta-code{font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(255,255,255,.3);background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:8px 14px;display:inline-block;margin-top:18px;user-select:all;transition:border-color .2s}
+.cta-code:hover{border-color:rgba(94,106,210,.2)}
 
-footer{padding:32px 24px;border-top:1px solid rgba(255,255,255,.05);text-align:center}
-footer p{font-size:12px;font-weight:400;color:#62666d}
+/* Footer */
+footer{padding:24px 24px;border-top:1px solid rgba(255,255,255,.04);text-align:center}
+footer p{font-size:11px;font-weight:400;color:#62666d;letter-spacing:.02em}
+footer a{color:#8a8f98}
+footer a:hover{color:#f7f8f8}
 
-@media(max-width:900px){.hero h1{font-size:48px;letter-spacing:-1.056px}.hero{padding:100px 16px 80px}.section{padding:80px 16px 100px}.section h2{font-size:36px;letter-spacing:-.792px}.products-grid{grid-template-columns:repeat(2,1fr)}.adapters-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.hero{padding:80px 16px 60px}.hero h1{font-size:36px;letter-spacing:-.792px;line-height:1.1}.section{padding:60px 16px 80px}.section h2{font-size:28px;letter-spacing:-.616px;line-height:1.1}.products-grid{grid-template-columns:1fr}.adapters-grid{grid-template-columns:1fr}.nav-links a:not(.nav-cta){display:none}}
+/* Responsive */
+@media(max-width:1024px){
+  .demo-section-inner{grid-template-columns:1fr;gap:28px}
+  .demo-section-content h2{font-size:28px}
+}
+@media(max-width:900px){
+  .hero h1{font-size:42px;letter-spacing:-.92px}
+  .hero{padding:70px 16px 0}
+  .section{padding:60px 16px}
+  .section h2{font-size:30px;letter-spacing:-.66px}
+  .feature-demo-grid{grid-template-columns:1fr}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .adapters-grid{grid-template-columns:repeat(2,1fr)}
+  .section-desc{margin-bottom:36px}
+}
+@media(max-width:640px){
+  .hero{padding:50px 16px 0}
+  .hero h1{font-size:30px;letter-spacing:-.66px;line-height:1.08}
+  .hero p{font-size:15px}
+  .section{padding:40px 16px}
+  .section h2{font-size:24px;letter-spacing:-.53px}
+  .products-grid{grid-template-columns:1fr}
+  .adapters-grid{grid-template-columns:1fr}
+  .nav-links a:not(.nav-cta):not(.logo){display:none}
+  .demo-section{padding:40px 16px}
+  .demo-section-inner{grid-template-columns:1fr;gap:20px}
+  .video-hero{padding:24px 12px 10px}
+  .video-hero-inner video{max-height:200px}
+  .demo-section-video video{max-height:200px}
+  .feature-demo-video video{max-height:180px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
@@ -167,8 +266,11 @@ footer p{font-size:12px;font-weight:400;color:#62666d}
       envsdk
     </a>
     <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/docs">Docs</a>
+      <a href="#demo">Demo</a>
       <a href="#features">Features</a>
-      <a href="#adapters">Platforms</a>
+      <a href="#trailer">Trailer</a>
       <a href="#faq">FAQ</a>
       <a href="https://gitlab.com/arjunkshah/envsdk" target="_blank">GitLab</a>
       <a href="#install" class="nav-cta">Get Started</a>
@@ -176,73 +278,235 @@ footer p{font-size:12px;font-weight:400;color:#62666d}
   </div>
 </nav>
 
+<!-- Hero -->
 <section class="hero">
-  <h1>Type-safe environment variables for TypeScript</h1>
-  <p>Define a schema once with built-in validators. Validate at startup. Push to any platform. TypeScript types fall out for free.</p>
+  <div class="hero-glow"></div>
+  <h1>Type-safe env vars for <span class="accent">TypeScript</span></h1>
+  <p>Define a schema once with built-in validators. Validate at startup. Push to any platform. Types fall out for free.</p>
   <div class="hero-actions">
     <a href="#install" class="btn-primary">npm install envsdk</a>
-    <a href="https://gitlab.com/arjunkshah/envsdk" target="_blank" class="btn-ghost">View on GitLab →</a>
+    <a href="https://gitlab.com/arjunkshah/envsdk" target="_blank" class="btn-ghost">View on GitLab &rarr;</a>
   </div>
 </section>
 
+<!-- Hero Video Demo -->
+<section class="video-hero" id="demo" aria-label="CLI demo video">
+  <div style="text-align:center;margin-bottom:18px">
+    <div class="video-hero-badge">$ npx envsdk validate</div>
+  </div>
+  <div class="video-hero-inner">
+    <div class="video-hero-bar">
+      <div class="dot r"></div>
+      <div class="dot y"></div>
+      <div class="dot g"></div>
+      <div class="title">envsdk - CLI demo</div>
+    </div>
+    <video autoplay muted loop playsinline preload="auto" aria-label="Terminal recording showing envsdk CLI demo with validate, diff, and push commands">
+      <source src="/videos/zoom-demo.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="video-hero-caption">
+    <span>Terminal recording - validate, diff, and push in action with camera zoom cuts</span>
+  </div>
+</section>
+
+<!-- See it in Action -->
+<section class="demo-section" aria-label="See envsdk in action">
+  <div class="demo-section-inner">
+    <div class="demo-section-content">
+      <div class="section-label">See it in Action</div>
+      <h2>One CLI to manage all your env vars</h2>
+      <p>Validate your schema, diff against remote platforms, and push with dry-run safety. All from a single terminal workflow with real-time feedback and colored output.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#27c93f;background:rgba(39,201,63,.08);padding:3px 8px;border-radius:4px">&check; validate</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#ffbd2e;background:rgba(255,189,46,.08);padding:3px 8px;border-radius:4px">diff</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5e6ad2;background:rgba(94,106,210,.08);padding:3px 8px;border-radius:4px">push</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a8f98;background:rgba(255,255,255,.04);padding:3px 8px;border-radius:4px">pull</span>
+      </div>
+    </div>
+    <div class="demo-section-video">
+      <div class="bar">
+        <div class="dot r"></div>
+        <div class="dot y"></div>
+        <div class="dot g"></div>
+        <div class="title">envsdk - full demo (18s)</div>
+      </div>
+      <video autoplay muted loop playsinline preload="auto" aria-label="envsdk CLI full demo showing validate, diff, and push commands">
+        <source src="/videos/zoom-demo.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- Full Walkthrough -->
+<section class="demo-section" style="padding-top:0" aria-label="Full walkthrough video">
+  <div class="demo-section-inner" style="grid-template-columns:1fr">
+    <div class="demo-section-content" style="text-align:center">
+      <div class="section-label">Full Walkthrough</div>
+      <h2>See the entire workflow in 30 seconds</h2>
+      <p style="max-width:500px;margin:0 auto 18px">From schema definition to platform sync — a complete end-to-end walkthrough of the envsdk CLI, including the full envsdk launch demo with all commands and real output.</p>
+    </div>
+    <div class="demo-section-video" style="max-width:880px;margin:0 auto;width:100%">
+      <div class="bar">
+        <div class="dot r"></div>
+        <div class="dot y"></div>
+        <div class="dot g"></div>
+        <div class="title">envsdk - full walkthrough (30s)</div>
+      </div>
+      <video autoplay muted loop playsinline preload="auto" aria-label="envsdk full walkthrough video showing the complete envsdk workflow">
+        <source src="/videos/envsdk-launch.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- Launch Trailer -->
+<section class="section" id="trailer" style="padding-bottom:0">
+  <div class="section-inner">
+    <div class="section-label">Launch Trailer</div>
+    <h2>envsdk in 19 seconds</h2>
+    <p class="section-desc">A fast-paced walkthrough of every feature — validate, diff, push, and pull — all from one CLI.</p>
+    <div class="demo-section-video" style="max-width:880px;margin:0 auto;width:100%">
+      <div class="bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="title">envsdk - launch trailer (19s)</div>
+      </div>
+      <video autoplay muted loop playsinline preload="auto" aria-label="envsdk launch trailer showing all commands in rapid succession">
+        <source src="/videos/launch-trailer.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- Feature Demos -->
 <section class="section" id="features">
   <div class="section-inner">
-    <h2>Validate environment variables at startup, not at runtime</h2>
-    <p class="section-desc">envsdk catches missing vars and type mismatches before your app boots. No more DATABASE_URL is undefined in production at 2 AM.</p>
-    <div class="products-grid">
-      <div class="product-card">
-        <h3>Schema builders</h3>
-        <p>string, number, boolean, enum, json, url, email — with optional(), default(), secret(), pattern(), and transform() modifiers. All TypeScript types inferred.</p>
+    <div class="section-label">Feature Demos</div>
+    <h2>See each command in action</h2>
+    <p class="section-desc">Real terminal recordings showing the exact output you get when running envsdk commands. Each demo runs the actual CLI against a live project.</p>
+    
+    <div class="feature-demo-grid">
+      <!-- Validate -->
+      <div class="feature-demo-card" data-video="feature-validate">
+        <div class="feature-demo-video">
+          <video autoplay muted loop playsinline preload="none" poster="/videos/feature-validate-poster.jpg" aria-label="envsdk validate command demo showing real terminal output">
+            <source src="/videos/feature-validate.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="feature-demo-content">
+          <h3>env.validate() - startup validation</h3>
+          <p>Catches missing vars and type mismatches before your app boots. Valid env shows a green checkmark with all 5 variables. Invalid env shows clear, structured errors.</p>
+          <span class="cmd">$ npx envsdk validate --schema env.config.ts</span>
+        </div>
       </div>
-      <div class="product-card">
-        <h3>Startup validation</h3>
-        <p>env.validate() throws on errors with clear messages. env.safeValidate() returns errors without throwing. Catch problems before they reach production.</p>
+
+      <!-- Diff -->
+      <div class="feature-demo-card" data-video="feature-diff">
+        <div class="feature-demo-video">
+          <video autoplay muted loop playsinline preload="none" poster="/videos/feature-diff-poster.jpg" aria-label="envsdk diff command demo showing real terminal output">
+            <source src="/videos/feature-diff.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="feature-demo-content">
+          <h3>envsdk diff - compare local vs remote</h3>
+          <p>See what's different before you push. Highlights variables that are only local, only remote, or have different values. Know exactly what will change.</p>
+          <span class="cmd">$ npx envsdk diff &lt;platform&gt; --env .env</span>
+        </div>
       </div>
-      <div class="product-card">
-        <h3>Secrets redaction</h3>
-        <p>Mark vars as .secret() to redact them in CLI output and diffs. Sensitive values are never printed in plain text.</p>
+
+      <!-- Push -->
+      <div class="feature-demo-card" data-video="feature-push">
+        <div class="feature-demo-video">
+          <video autoplay muted loop playsinline preload="none" poster="/videos/feature-push-poster.jpg" aria-label="envsdk push command demo showing real terminal output">
+            <source src="/videos/feature-push.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="feature-demo-content">
+          <h3>envsdk push - deploy anywhere</h3>
+          <p>Dry-run mode shows exactly what would be pushed before anything changes. Supports Vercel, GitHub Actions, and Cloudflare Workers with a single command.</p>
+          <span class="cmd">$ npx envsdk push vercel --project my-app</span>
+        </div>
       </div>
-      <div class="product-card">
-        <h3>Push & pull</h3>
-        <p>Sync env vars between your local .env and Vercel, GitHub Actions, or Cloudflare Workers with a single CLI command.</p>
-      </div>
-      <div class="product-card">
-        <h3>Diff tooling</h3>
-        <p>Compare local .env with remote platform vars. See what's missing, what's different, and what's extra — before you push.</p>
-      </div>
-      <div class="product-card">
-        <h3>Testing adapter</h3>
-        <p>Built-in in-memory adapter for tests. Push, pull, diff, and reset without API keys or network calls.</p>
+
+      <!-- Pull -->
+      <div class="feature-demo-card" data-video="feature-pull">
+        <div class="feature-demo-video">
+          <video autoplay muted loop playsinline preload="none" poster="/videos/feature-pull-poster.jpg" aria-label="envsdk pull command demo showing real terminal output">
+            <source src="/videos/feature-pull.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="feature-demo-content">
+          <h3>envsdk pull - fetch from platforms</h3>
+          <p>Pull existing env vars from any platform. Supports env, JSON, and shell export formats. Save to a file or pipe directly into your workflow.</p>
+          <span class="cmd">$ npx envsdk pull vercel -o .env.production</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- All Features -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">Capabilities</div>
+    <h2>Everything you need for env var sanity</h2>
+    <p class="section-desc">From schema builders to platform sync, envsdk covers the full env var lifecycle.</p>
+    <div class="products-grid">
+      <div class="product-card">
+        <h3>Schema builders</h3>
+        <p>string, number, boolean, enum, json, url, email - with optional(), default(), secret(), pattern(), and transform(). All types inferred.</p>
+      </div>
+      <div class="product-card">
+        <h3>Startup validation</h3>
+        <p>env.validate() throws on errors with clear messages. env.safeValidate() returns errors without throwing. Catch problems before production.</p>
+      </div>
+      <div class="product-card">
+        <h3>Secrets redaction</h3>
+        <p>Mark vars as .secret() to redact them in CLI output and diffs. Sensitive values display as bullets in all output.</p>
+      </div>
+      <div class="product-card">
+        <h3>Push &amp; pull</h3>
+        <p>Sync env vars between your local .env and Vercel, GitHub Actions, or Cloudflare Workers with a single CLI command. Dry-run support included.</p>
+      </div>
+      <div class="product-card">
+        <h3>Diff tooling</h3>
+        <p>Compare local .env with remote platform vars. See what's missing, what's different, and what's extra - before you push anything.</p>
+      </div>
+      <div class="product-card">
+        <h3>Testing adapter</h3>
+        <p>Built-in in-memory adapter for tests. Push, pull, diff, and reset without API keys or network calls. Perfect for CI/CD pipelines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Adapters -->
 <section class="section" id="adapters">
   <div class="section-inner">
+    <div class="section-label">Platforms</div>
     <h2>Deploy env vars anywhere</h2>
     <p class="section-desc">Push and pull environment variables from the platforms you already use, all from one CLI.</p>
     <div class="adapters-grid">
       <div class="adapter-card">
-        <div style="font-size:28px;margin-bottom:12px">▲</div>
+        <div class="icon">&#9650;</div>
         <h3>Vercel</h3>
         <p>Project environment variables</p>
         <span class="entry">envsdk/vercel</span>
       </div>
       <div class="adapter-card">
-        <div style="font-size:28px;margin-bottom:12px">🐙</div>
+        <div class="icon">&#9670;</div>
         <h3>GitHub Actions</h3>
-        <p>Repository variables & secrets</p>
+        <p>Repository variables &amp; secrets</p>
         <span class="entry">envsdk/github</span>
       </div>
       <div class="adapter-card">
-        <div style="font-size:28px;margin-bottom:12px">☁️</div>
+        <div class="icon">&#9729;</div>
         <h3>Cloudflare Workers</h3>
-        <p>Worker secrets & env vars</p>
+        <p>Worker secrets &amp; env vars</p>
         <span class="entry">envsdk/cloudflare</span>
       </div>
       <div class="adapter-card">
-        <div style="font-size:28px;margin-bottom:12px">🧪</div>
+        <div class="icon">&#129514;</div>
         <h3>Testing</h3>
         <p>In-memory test store</p>
         <span class="entry">envsdk/testing</span>
@@ -251,12 +515,14 @@ footer p{font-size:12px;font-weight:400;color:#62666d}
   </div>
 </section>
 
+<!-- FAQ -->
 <section class="section" id="faq">
   <div class="section-inner">
+    <div class="section-label">FAQ</div>
     <h2>Frequently asked questions</h2>
     <p class="section-desc">Everything you need to know about envsdk.</p>
     <div class="faq">
-      <div class="faq-item">
+      <div class="faq-item active">
         <div class="faq-question">What is envsdk?</div>
         <div class="faq-answer">envsdk is a type-safe environment variable SDK for TypeScript. You define a schema using validators like env.string(), env.number(), and env.boolean(), then validate your environment at startup. It also lets you push and pull env vars to Vercel, GitHub Actions, and Cloudflare Workers from the CLI.</div>
       </div>
@@ -270,7 +536,7 @@ footer p{font-size:12px;font-weight:400;color:#62666d}
       </div>
       <div class="faq-item">
         <div class="faq-question">Can I sync env vars to Vercel?</div>
-        <div class="faq-answer">Yes — the Vercel adapter (envsdk/vercel) supports push, pull, and diff against any Vercel project. Authenticate with VERCEL_TOKEN and manage your project's environment variables from the CLI.</div>
+        <div class="faq-answer">Yes - the Vercel adapter (envsdk/vercel) supports push, pull, and diff against any Vercel project. Authenticate with VERCEL_TOKEN and manage your project's environment variables from the CLI.</div>
       </div>
       <div class="faq-item">
         <div class="faq-question">Does envsdk handle secrets safely?</div>
@@ -284,32 +550,63 @@ footer p{font-size:12px;font-weight:400;color:#62666d}
   </div>
 </section>
 
+<!-- CTA -->
 <section class="cta-section" id="install">
+  <div style="position:absolute;width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(94,106,210,.04) 0%,transparent 70%);pointer-events:none"></div>
   <h2>Start validating your env vars</h2>
   <p>Install in seconds. Define a schema. Never worry about environment variables again.</p>
   <div class="cta-actions">
     <a class="btn-primary">npm install envsdk</a>
-    <a href="https://gitlab.com/arjunkshah/envsdk" target="_blank" class="btn-ghost">View on GitLab →</a>
+    <a href="https://gitlab.com/arjunkshah/envsdk" target="_blank" class="btn-ghost">View on GitLab &rarr;</a>
   </div>
-  <div style="margin-top:32px">
-    <code style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:8px 12px;font-family:'Berkeley Mono',ui-monospace,SF Mono,Menlo,monospace;font-size:13px;color:#8a8f98;user-select:all">import { env } from "envsdk"</code>
-  </div>
+  <div class="cta-code">import { env } from &quot;envsdk&quot;</div>
 </section>
 
 <footer>
-  <p>envsdk — MIT — Built with TypeScript</p>
+  <p>envsdk - MIT - Built with TypeScript - <a href="https://gitlab.com/arjunkshah/envsdk" target="_blank">GitLab</a></p>
 </footer>
 
 <script>
+// Enable JS mode - FAQ accordion (CSS handles .js-mode hide/show)
+// Without JS, all answers are visible (noscript fallback)
+document.body.classList.add('js-mode');
+
+// Copy to clipboard
 document.querySelectorAll('.btn-primary').forEach(btn => {
   btn.addEventListener('click', () => {
     navigator.clipboard.writeText('npm install envsdk').then(() => {
-      const orig = btn.textContent
-      btn.textContent = 'Copied!'
-      setTimeout(() => btn.textContent = orig, 2000)
-    })
-  })
-})
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = orig, 2000);
+    });
+  });
+});
+
+// FAQ accordion (works as enhancement, JS-free fallback shows all answers)
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isActive = item.classList.contains('active');
+    item.parentElement.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  });
+});
+
+// Scroll-triggered video lazy play for feature cards
+const featureVideos = document.querySelectorAll('.feature-demo-card video');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.3 });
+  featureVideos.forEach(v => observer.observe(v));
+}
 </script>
 </body>
 </html>

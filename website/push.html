@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>envsdk push - Deploy Environment Variables | envsdk</title>
+<meta name="description" content="Push environment variables to Vercel, GitHub Actions, and Cloudflare Workers from your CLI with envsdk. Dry-run mode included." />
+<link rel="canonical" href="https://envsdk.vercel.app/push" />
+<link rel="icon" type="image/png" href="/envsdklogo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,510;14..32,590&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-family:'Inter',sans-serif;background:#08090a;color:#f7f8f8;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{overflow-x:hidden}
+a{color:#d0d6e0;text-decoration:none;transition:color .2s}
+a:hover{color:#f7f8f8}
+nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.04)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:13px;font-weight:510;color:#8a8f98}
+.nav-links a:hover{color:#f7f8f8}
+.logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:510;color:#f7f8f8}
+.logo img{width:20px;height:20px;border-radius:4px}
+.hero{max-width:1000px;margin:0 auto;padding:60px 24px 0;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(94,106,210,.1);border:1px solid rgba(94,106,210,.15);padding:4px 10px;border-radius:4px;font-size:11px;color:#5e6ad2;font-family:'JetBrains Mono',monospace;margin-bottom:14px}
+.hero h1{font-size:52px;font-weight:510;line-height:1.05;letter-spacing:-1.2px;color:#f7f8f8;margin-bottom:10px}
+.hero h1 .accent{color:#5e6ad2}
+.hero p{font-size:16px;font-weight:400;line-height:1.6;color:#8a8f98;max-width:480px;margin:0 auto 28px}
+.video-wrap{max-width:880px;margin:0 auto 60px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.06);background:#0a0a0f}
+.video-wrap video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.video-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.04)}
+.video-bar .dot{width:10px;height:10px;border-radius:50%}
+.video-bar .dot.r{background:#ff5f56}.video-bar .dot.y{background:#ffbd2e}.video-bar .dot.g{background:#27c93f}
+.video-bar .title{font-size:11px;color:rgba(255,255,255,.15);margin-left:8px;font-family:'JetBrains Mono',monospace}
+.content{max-width:800px;margin:0 auto;padding:0 24px 80px}
+.content h2{font-size:22px;font-weight:510;color:#f7f8f8;margin-top:44px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.content h3{font-size:17px;font-weight:510;color:#f7f8f8;margin-top:28px;margin-bottom:8px}
+.content p{font-size:14px;line-height:1.65;color:#b0b6c0;margin-bottom:14px}
+.content p code{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(94,106,210,.1);color:#5e6ad2;padding:1px 5px;border-radius:3px}
+.content ul{padding-left:20px;margin-bottom:14px;font-size:14px;line-height:1.65;color:#b0b6c0}
+.content li{margin-bottom:4px}
+.code-block{background:#0d0d0d;border:1px solid rgba(255,255,255,.06);border-radius:8px;margin:14px 0 20px;overflow:hidden}
+.code-bar{display:flex;align-items:center;gap:5px;padding:7px 12px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.04)}
+.code-bar .dot{width:8px;height:8px;border-radius:50%}
+.code-bar .lang{font-size:10px;color:rgba(255,255,255,.15);margin-left:6px;font-family:'JetBrains Mono',monospace}
+.code-block pre{padding:14px 16px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.6;color:#d0d6e0;tab-size:2}
+.code-block pre .k{color:#5e6ad2;font-weight:500}
+.code-block pre .s{color:#27c93f}
+.code-block pre .c{color:rgba(255,255,255,.2);font-style:italic}
+.code-block pre .n{color:#ffbd2e}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0 20px;font-size:13px}
+table th{text-align:left;padding:8px 12px;font-weight:510;color:#d0d6e0;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.08)}
+table td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.04);color:#b0b6c0}
+table td code{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(94,106,210,.08);color:#5e6ad2;padding:1px 4px;border-radius:3px}
+.platform-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.platform-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:20px;text-align:center}
+.platform-card .icon{font-size:22px;margin-bottom:6px}
+.platform-card h4{font-size:14px;font-weight:510;color:#f7f8f8;margin-bottom:3px}
+.platform-card p{font-size:11px;color:#62666d}
+footer{padding:24px;border-top:1px solid rgba(255,255,255,.04);text-align:center}
+footer p{font-size:11px;color:#62666d}
+footer a{color:#8a8f98}
+@media(max-width:640px){.hero h1{font-size:32px}.nav-links a:not(.logo):not(.nav-cta){display:none}.platform-cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="/" class="logo"><img src="/envsdklogo.png" alt="envsdk" /> envsdk</a><div class="nav-links"><a href="/">Home</a><a href="/docs">Docs</a><a href="/push">Push</a><a href="/#features">Features</a><a href="/#faq">FAQ</a><a href="https://gitlab.com/arjunkshah/envsdk" target="_blank">GitLab</a><a href="/#install" class="nav-cta">Get Started</a></div></div></nav>
+
+<section class="hero">
+  <div class="hero-badge">$ npx envsdk push vercel --project my-app</div>
+  <h1>envsdk <span class="accent">push</span></h1>
+  <p>Deploy environment variables to Vercel, GitHub Actions, and Cloudflare Workers — all from one CLI command with dry-run safety.</p>
+</section>
+
+<div class="video-wrap">
+  <div class="video-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">envsdk — push (12s)</span></div>
+  <video autoplay muted loop playsinline poster="/videos/feature-push-poster.jpg"><source src="/videos/feature-push.mp4" type="video/mp4" /></video>
+</div>
+
+<div class="content">
+  <h2>Overview</h2>
+  <p><code>envsdk push</code> syncs your local environment variables to remote platforms. Use it to deploy your .env configuration to Vercel projects, GitHub repository secrets, or Cloudflare Workers — all with a single command. Dry-run mode shows exactly what would be pushed before anything changes.</p>
+
+  <h2>Supported Platforms</h2>
+  <div class="platform-cards">
+    <div class="platform-card"><div class="icon">&#9650;</div><h4>Vercel</h4><p>Project environment variables</p></div>
+    <div class="platform-card"><div class="icon">&#9670;</div><h4>GitHub Actions</h4><p>Repository variables & secrets</p></div>
+    <div class="platform-card"><div class="icon">&#9729;</div><h4>Cloudflare Workers</h4><p>Worker secrets & env vars</p></div>
+  </div>
+
+  <h2>CLI Usage</h2>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">bash</span></div>
+  <pre><span class="c"># Push all vars to Vercel</span>
+npx envsdk push vercel --project my-app --token $VERCEL_TOKEN
+
+<span class="c"># Push specific keys only</span>
+npx envsdk push vercel --project my-app --key DATABASE_URL API_KEY
+
+<span class="c"># Dry run - see what would be pushed</span>
+npx envsdk push vercel --project my-app --dry-run
+
+<span class="c"># Push to GitHub</span>
+npx envsdk push github --repo owner/repo --token $GITHUB_TOKEN
+
+<span class="c"># Push to Cloudflare</span>
+npx envsdk push cloudflare --account-id &lt;id&gt; --script-name my-worker --token $CF_TOKEN</pre>
+  </div>
+
+  <h2>Options</h2>
+  <table>
+    <tr><th>Option</th><th>Description</th></tr>
+    <tr><td><code>-e, --env &lt;path&gt;</code></td><td>Path to .env file</td></tr>
+    <tr><td><code>-k, --key &lt;keys...&gt;</code></td><td>Specific keys to push</td></tr>
+    <tr><td><code>--project &lt;name&gt;</code></td><td>Vercel project name</td></tr>
+    <tr><td><code>--repo &lt;name&gt;</code></td><td>GitHub repo (owner/repo)</td></tr>
+    <tr><td><code>--account-id &lt;id&gt;</code></td><td>Cloudflare account ID</td></tr>
+    <tr><td><code>--script-name &lt;name&gt;</code></td><td>Cloudflare Worker script</td></tr>
+    <tr><td><code>--token &lt;token&gt;</code></td><td>API token</td></tr>
+    <tr><td><code>--dry-run</code></td><td>Show what would be pushed without executing</td></tr>
+  </table>
+
+  <h2>Programmatic API</h2>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">typescript</span></div>
+  <pre><span class="k">import</span> { vercel } <span class="k">from</span> <span class="s">"envsdk/vercel"</span>
+<span class="k">import</span> { github } <span class="k">from</span> <span class="s">"envsdk/github"</span>
+<span class="k">import</span> { cloudflare } <span class="k">from</span> <span class="s">"envsdk/cloudflare"</span>
+
+<span class="c">// Push to Vercel</span>
+<span class="k">await</span> vercel.push(
+  { DATABASE_URL: <span class="s">"https://db.example.com"</span>, PORT: <span class="s">"3000"</span> },
+  { token: process.env.VERCEL_TOKEN, project: <span class="s">"my-project"</span> }
+)
+
+<span class="c">// Push to GitHub</span>
+<span class="k">await</span> github.push(
+  { FOO: <span class="s">"bar"</span> },
+  { token: process.env.GITHUB_TOKEN, repo: <span class="s">"owner/repo"</span> }
+)</pre>
+  </div>
+</div>
+
+<footer><p>envsdk - MIT - <a href="https://gitlab.com/arjunkshah/envsdk">GitLab</a> - <a href="/">Home</a> - <a href="/docs">Docs</a></p></footer>
+</body>
+</html>

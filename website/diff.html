@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>envsdk diff - Compare Environment Variables | envsdk</title>
+<meta name="description" content="Diff local vs remote environment variables with envsdk. See what's different before you push to any platform." />
+<link rel="canonical" href="https://envsdk.vercel.app/diff" />
+<link rel="icon" type="image/png" href="/envsdklogo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,510;14..32,590&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-family:'Inter',sans-serif;background:#08090a;color:#f7f8f8;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{overflow-x:hidden}
+a{color:#d0d6e0;text-decoration:none;transition:color .2s}
+a:hover{color:#f7f8f8}
+nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.04)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:13px;font-weight:510;color:#8a8f98}
+.nav-links a:hover{color:#f7f8f8}
+.logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:510;color:#f7f8f8}
+.logo img{width:20px;height:20px;border-radius:4px}
+.hero{max-width:1000px;margin:0 auto;padding:60px 24px 0;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,189,46,.1);border:1px solid rgba(255,189,46,.15);padding:4px 10px;border-radius:4px;font-size:11px;color:#ffbd2e;font-family:'JetBrains Mono',monospace;margin-bottom:14px}
+.hero h1{font-size:52px;font-weight:510;line-height:1.05;letter-spacing:-1.2px;color:#f7f8f8;margin-bottom:10px}
+.hero h1 .accent{color:#ffbd2e}
+.hero p{font-size:16px;font-weight:400;line-height:1.6;color:#8a8f98;max-width:480px;margin:0 auto 28px}
+.video-wrap{max-width:880px;margin:0 auto 60px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.06);background:#0a0a0f}
+.video-wrap video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.video-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.04)}
+.video-bar .dot{width:10px;height:10px;border-radius:50%}
+.video-bar .dot.r{background:#ff5f56}.video-bar .dot.y{background:#ffbd2e}.video-bar .dot.g{background:#27c93f}
+.video-bar .title{font-size:11px;color:rgba(255,255,255,.15);margin-left:8px;font-family:'JetBrains Mono',monospace}
+.content{max-width:800px;margin:0 auto;padding:0 24px 80px}
+.content h2{font-size:22px;font-weight:510;color:#f7f8f8;margin-top:44px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.content h3{font-size:17px;font-weight:510;color:#f7f8f8;margin-top:28px;margin-bottom:8px}
+.content p{font-size:14px;line-height:1.65;color:#b0b6c0;margin-bottom:14px}
+.content p code{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(94,106,210,.1);color:#5e6ad2;padding:1px 5px;border-radius:3px}
+.content ul{padding-left:20px;margin-bottom:14px;font-size:14px;line-height:1.65;color:#b0b6c0}
+.code-block{background:#0d0d0d;border:1px solid rgba(255,255,255,.06);border-radius:8px;margin:14px 0 20px;overflow:hidden}
+.code-bar{display:flex;align-items:center;gap:5px;padding:7px 12px;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.04)}
+.code-bar .dot{width:8px;height:8px;border-radius:50%}
+.code-bar .lang{font-size:10px;color:rgba(255,255,255,.15);margin-left:6px;font-family:'JetBrains Mono',monospace}
+.code-block pre{padding:14px 16px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.6;color:#d0d6e0;tab-size:2}
+.code-block pre .k{color:#5e6ad2;font-weight:500}
+.code-block pre .s{color:#27c93f}
+.code-block pre .c{color:rgba(255,255,255,.2);font-style:italic}
+.code-block pre .n{color:#ffbd2e}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0 20px;font-size:13px}
+table th{text-align:left;padding:8px 12px;font-weight:510;color:#d0d6e0;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.08)}
+table td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.04);color:#b0b6c0}
+table td code{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(94,106,210,.08);color:#5e6ad2;padding:1px 4px;border-radius:3px}
+footer{padding:24px;border-top:1px solid rgba(255,255,255,.04);text-align:center}
+footer p{font-size:11px;color:#62666d}
+footer a{color:#8a8f98}
+@media(max-width:640px){.hero h1{font-size:32px}.nav-links a:not(.logo):not(.nav-cta){display:none}}
+</style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="/" class="logo"><img src="/envsdklogo.png" alt="envsdk" /> envsdk</a><div class="nav-links"><a href="/">Home</a><a href="/docs">Docs</a><a href="/diff">Diff</a><a href="/#features">Features</a><a href="/#faq">FAQ</a><a href="https://gitlab.com/arjunkshah/envsdk" target="_blank">GitLab</a><a href="/#install" class="nav-cta">Get Started</a></div></div></nav>
+
+<section class="hero">
+  <div class="hero-badge">$ npx envsdk diff testing --env .env</div>
+  <h1>envsdk <span class="accent">diff</span></h1>
+  <p>Compare your local .env with remote platform variables. See exactly what's different — before you push.</p>
+</section>
+
+<div class="video-wrap">
+  <div class="video-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">envsdk — diff (12s)</span></div>
+  <video autoplay muted loop playsinline poster="/videos/feature-diff-poster.jpg"><source src="/videos/feature-diff.mp4" type="video/mp4" /></video>
+</div>
+
+<div class="content">
+  <h2>Overview</h2>
+  <p><code>envsdk diff</code> compares your local .env file against variables stored on a remote platform. It highlights keys that are only local, only remote, or have different values — so you know exactly what will change before you push or pull.</p>
+
+  <h2>CLI Usage</h2>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">bash</span></div>
+  <pre><span class="c"># Diff against Vercel</span>
+npx envsdk diff vercel --project my-app
+
+<span class="c"># Diff with specific env file</span>
+npx envsdk diff vercel --project my-app --env .env.production
+
+<span class="c"># Diff against GitHub</span>
+npx envsdk diff github --repo owner/repo
+
+<span class="c"># Diff against Cloudflare</span>
+npx envsdk diff cloudflare --account-id &lt;id&gt; --script-name my-worker</pre>
+  </div>
+
+  <h2>Example Output</h2>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">terminal</span></div>
+  <pre>5 difference(s) found:
+
++ DATABASE_URL
+    only local: https://db.example.com
++ PORT
+    only local: 4000
++ NODE_ENV
+    only local: prod
++ API_KEY
+    only local
++ FEATURE_FLAGS
+    only local: enabled</pre>
+  </div>
+
+  <h2>Options</h2>
+  <table>
+    <tr><th>Option</th><th>Description</th></tr>
+    <tr><td><code>-e, --env &lt;path&gt;</code></td><td>Path to local .env</td></tr>
+    <tr><td><code>--project &lt;name&gt;</code></td><td>Vercel project</td></tr>
+    <tr><td><code>--repo &lt;name&gt;</code></td><td>GitHub repo</td></tr>
+    <tr><td><code>--account-id &lt;id&gt;</code></td><td>Cloudflare account</td></tr>
+    <tr><td><code>--script-name &lt;name&gt;</code></td><td>Cloudflare Worker</td></tr>
+    <tr><td><code>--token &lt;token&gt;</code></td><td>API token</td></tr>
+  </table>
+
+  <h2>Programmatic API</h2>
+  <div class="code-block"><div class="code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="lang">typescript</span></div>
+  <pre><span class="k">import</span> { vercel } <span class="k">from</span> <span class="s">"envsdk/vercel"</span>
+
+<span class="k">const</span> localVars = { PORT: <span class="s">"4000"</span>, NODE_ENV: <span class="s">"prod"</span> }
+<span class="k">const</span> remoteVars = { PORT: <span class="s">"3000"</span>, NODE_ENV: <span class="s">"staging"</span> }
+
+<span class="k">const</span> diffs = vercel.diff(localVars, remoteVars)
+<span class="c">// [{ key: "PORT", local: "4000", remote: "3000" },</span>
+<span class="c">//  { key: "NODE_ENV", local: "prod", remote: "staging" }]</span></pre>
+  </div>
+</div>
+
+<footer><p>envsdk - MIT - <a href="https://gitlab.com/arjunkshah/envsdk">GitLab</a> - <a href="/">Home</a> - <a href="/docs">Docs</a></p></footer>
+</body>
+</html>
