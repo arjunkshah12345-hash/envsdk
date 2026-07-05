@@ -23,13 +23,33 @@ const config = env.validate({
 //    ^? { DATABASE_URL: string; PORT: number; NODE_ENV: "dev" | "staging" | "prod"; API_KEY: string }
 ```
 
-## Install
+## Quick Start (no install needed)
+
+Use `npx` to run envsdk without installing — npm auto-downloads and caches it:
+
+```sh
+# Validate your environment
+npx envsdk validate
+
+# Push to Vercel, GitHub, or Cloudflare
+npx envsdk push vercel --project my-app
+
+# Pull from a platform
+npx envsdk pull vercel --project my-app -o .env.production
+
+# Diff local vs remote
+npx envsdk diff vercel --project my-app
+```
+
+## Install as a dependency
+
+To pin a version and use envsdk programmatically in your project:
 
 ```sh
 npm install envsdk
 ```
 
-## Quick Start
+Then use it in code:
 
 ```sh
 # 1. Create a schema

@@ -284,7 +284,7 @@ footer a:hover{color:#f7f8f8}
   <h1>Type-safe env vars for <span class="accent">TypeScript</span></h1>
   <p>Define a schema once with built-in validators. Validate at startup. Push to any platform. Types fall out for free.</p>
   <div class="hero-actions">
-    <a href="#install" class="btn-primary">npm install envsdk</a>
+    <a href="/quickstart" class="btn-primary">Try it now &rarr;</a>
     <a href="https://gitlab.com/arjunkshah/envsdk" target="_blank" class="btn-ghost">View on GitLab &rarr;</a>
   </div>
 </section>
@@ -554,12 +554,12 @@ footer a:hover{color:#f7f8f8}
 <section class="cta-section" id="install">
   <div style="position:absolute;width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(94,106,210,.04) 0%,transparent 70%);pointer-events:none"></div>
   <h2>Start validating your env vars</h2>
-  <p>Install in seconds. Define a schema. Never worry about environment variables again.</p>
+  <p>No install needed — just run <code style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#d0d6e0;background:rgba(255,255,255,.04);padding:2px 6px;border-radius:3px">npx envsdk</code> to try it instantly. Add as a project dependency to pin a version.</p>
   <div class="cta-actions">
-    <a class="btn-primary">npm install envsdk</a>
-    <a href="https://gitlab.com/arjunkshah/envsdk" target="_blank" class="btn-ghost">View on GitLab &rarr;</a>
+    <a class="btn-primary">npx envsdk validate</a>
+    <a href="/quickstart" class="btn-ghost">Quickstart guide &rarr;</a>
   </div>
-  <div class="cta-code">import { env } from &quot;envsdk&quot;</div>
+  <div class="cta-code">npm install envsdk    <span style="color:rgba(255,255,255,.2)"># or just npx envsdk</span></div>
 </section>
 
 <footer>
@@ -574,7 +574,8 @@ document.body.classList.add('js-mode');
 // Copy to clipboard
 document.querySelectorAll('.btn-primary').forEach(btn => {
   btn.addEventListener('click', () => {
-    navigator.clipboard.writeText('npm install envsdk').then(() => {
+    const cmd = btn.textContent.trim() === 'npx envsdk validate' ? 'npx envsdk validate' : 'npm install envsdk';
+    navigator.clipboard.writeText(cmd).then(() => {
       const orig = btn.textContent;
       btn.textContent = 'Copied!';
       setTimeout(() => btn.textContent = orig, 2000);
