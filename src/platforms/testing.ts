@@ -6,7 +6,7 @@ function sessionId(options: Record<string, unknown>): string {
   return (options.session as string) || "default";
 }
 
-export const testing: EnvPlatformConfig = {
+export const testing: EnvPlatformConfig & { reset(session?: string): void } = {
   name: "testing",
 
   async push(vars, options) {
@@ -40,5 +40,5 @@ export const testing: EnvPlatformConfig = {
 };
 
 export function resetTestingEnv(session?: string): void {
-  (testing as any).reset(session);
+  testing.reset(session);
 }

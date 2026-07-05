@@ -34,9 +34,10 @@ export const validateCmd = new Command("validate")
       if (result.success) {
         console.log(chalk.green("✔ All environment variables are valid"));
         for (const [key, spec] of Object.entries(schema)) {
-          const val = (result.data as any)[key];
-          const display = spec._secret ? chalk.dim("••••••") : val;
-          const desc = spec._description ? chalk.dim(` # ${spec._description}`) : "";
+          const val = (result.data as Record<string, unknown>)[key];
+          const s = spec as { _secret?: boolean; _description?: string };
+          const display = s._secret ? chalk.dim("••••••") : val;
+          const desc = s._description ? chalk.dim(` # ${s._description}`) : "";
           console.log(`  ${chalk.cyan(key)}=${display}${desc}`);
         }
       } else {

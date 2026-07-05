@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 import { Command } from "commander";
-import chalk from "chalk";
 import { validateCmd } from "./commands/validate.js";
 import { pushCmd } from "./commands/push.js";
 import { pullCmd } from "./commands/pull.js";

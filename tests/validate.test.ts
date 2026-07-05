@@ -5,7 +5,7 @@ import { string, number, boolean, enum as envEnum, url, email, json } from "../s
 describe("validate()", () => {
   it("validates required string vars", () => {
     const schema = {
-      DATABASE_URL: string().url(),
+      DATABASE_URL: url(),
       PORT: number().default(3000),
     };
 
@@ -18,7 +18,7 @@ describe("validate()", () => {
   });
 
   it("throws on missing required field", () => {
-    const schema = { DATABASE_URL: string().url() };
+    const schema = { DATABASE_URL: url() };
 
     expect(() => validate(schema, { env: {} })).toThrow("Environment validation failed");
   });

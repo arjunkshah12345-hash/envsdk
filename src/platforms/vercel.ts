@@ -1,66 +1,43 @@
 import type { EnvPlatformConfig } from "../types.js";
 
-interface VercelEnvVar {
-  key: string;
-  value: string;
-  target: ("production" | "preview" | "development")[];
-  type: "encrypted" | "plain" | "secret";
-}
-
-export interface VercelOptions {
-  token: string;
-  teamId?: string;
-}
-
-function api(token: string, teamId?: string) {
-  const headers: Record<string, string> = {
-    Authorization: `Bearer ${token}`,
-    "Content-Type": "application/json",
-  };
-  const params = teamId ? `?teamId=${teamId}` : "";
-  return { headers, params };
-}
-
 export const vercel: EnvPlatformConfig = {
   name: "vercel",
 
   async push(vars, options) {
-    const { token, teamId } = options as unknown as VercelOptions;
+    const token = options.token as string;
+    const teamId = options.teamId as string | undefined;
     const project = options.project as string;
-    const { headers, params } = api(token, teamId);
 
-    const existing = await listVercelEnv(project, headers, params);
+    const existing = await listVercelEnv(project, token, teamId);
     const existingMap = new Map(existing.map((e: any) => [e.key, e]));
 
     for (const [key, value] of Object.entries(vars)) {
-      const body: VercelEnvVar = {
-        key,
-        value,
-        target: ["production", "preview", "development"],
-        type: "encrypted",
-      };
+      const body = { key, value, target: ["production", "preview", "development"], type: "encrypted" };
 
+      const params = teamId ? `?teamId=${teamId}` : "";
       if (existingMap.has(key)) {
         const existingEntry = existingMap.get(key)!;
-        await fetch(
-          `https://api.vercel.com/v9/projects/${project}/env/${existingEntry.id}${params}`,
-          { method: "PATCH", headers, body: JSON.stringify(body) }
-        );
+        await fetch(`https://api.vercel.com/v9/projects/${project}/env/${existingEntry.id}${params}`, {
+          method: "PATCH",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
       } else {
-        await fetch(
-          `https://api.vercel.com/v10/projects/${project}/env${params}`,
-          { method: "POST", headers, body: JSON.stringify(body) }
-        );
+        await fetch(`https://api.vercel.com/v10/projects/${project}/env${params}`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
       }
     }
   },
 
   async pull(options) {
-    const { token, teamId } = options as unknown as VercelOptions;
+    const token = options.token as string;
+    const teamId = options.teamId as string | undefined;
     const project = options.project as string;
-    const { headers, params } = api(token, teamId);
 
-    const envs = await listVercelEnv(project, headers, params);
+    const envs = await listVercelEnv(project, token, teamId);
     const result: Record<string, string> = {};
     for (const e of envs) {
       result[e.key] = e.value;
@@ -80,12 +57,12 @@ export const vercel: EnvPlatformConfig = {
   },
 };
 
-async function listVercelEnv(project: string, headers: Record<string, string>, params: string): Promise<any[]> {
-  const res = await fetch(
-    `https://api.vercel.com/v9/projects/${project}/env${params}`,
-    { headers }
-  );
+async function listVercelEnv(project: string, token: string, teamId?: string): Promise<any[]> {
+  const params = teamId ? `?teamId=${teamId}` : "";
+  const res = await fetch(`https://api.vercel.com/v9/projects/${project}/env${params}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
   if (!res.ok) throw new Error(`Vercel API error: ${res.status} ${await res.text()}`);
-  const json = await res.json();
+  const json: any = await res.json();
   return json.envs || [];
 }

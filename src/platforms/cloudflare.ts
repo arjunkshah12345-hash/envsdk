@@ -1,19 +1,15 @@
 import type { EnvPlatformConfig } from "../types.js";
 
-export interface CloudflareOptions {
-  token: string;
-  accountId: string;
-  scriptName: string;
-}
-
 export const cloudflare: EnvPlatformConfig = {
   name: "cloudflare",
 
   async push(vars, options) {
-    const { token, accountId, scriptName } = options as unknown as CloudflareOptions;
+    const token = options.token as string;
+    const accountId = options.accountId as string;
+    const scriptName = options.scriptName as string;
 
     for (const [key, value] of Object.entries(vars)) {
-      const isSecret = options.isSecret?.[key];
+      const isSecret = (options as any).isSecret?.[key];
       const endpoint = isSecret ? "secrets" : "vars";
 
       await fetch(
@@ -22,7 +18,7 @@ export const cloudflare: EnvPlatformConfig = {
           method: "PATCH",
           headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
           body: JSON.stringify({
-            [isSecret ? "secret_text" : "text"]: [{ name: key, [isSecret ? "secret_text" : "text"]: value }],
+            [isSecret ? "secret_text" : "text"]: [{ name: key, text: value }],
           }),
         }
       );
@@ -30,7 +26,9 @@ export const cloudflare: EnvPlatformConfig = {
   },
 
   async pull(options) {
-    const { token, accountId, scriptName } = options as unknown as CloudflareOptions;
+    const token = options.token as string;
+    const accountId = options.accountId as string;
+    const scriptName = options.scriptName as string;
     const result: Record<string, string> = {};
 
     const res = await fetch(
@@ -39,7 +37,7 @@ export const cloudflare: EnvPlatformConfig = {
     );
 
     if (res.ok) {
-      const data = await res.json();
+      const data: any = await res.json();
       const env = data.result?.env_vars || {};
       for (const [key, val] of Object.entries(env)) {
         result[key] = (val as any).text || (val as any).secret_text || "";

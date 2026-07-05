@@ -24,7 +24,7 @@ export const pushCmd = new Command("push")
 
     const allVars = parseEnvFile(envPath);
     const vars = opts.key
-      ? Object.fromEntries(opts.key.map((k: string) => [k, allVars[k]]).filter(([_, v]) => v !== undefined))
+      ? Object.fromEntries(opts.key.map((k: string) => [k, allVars[k]] as [string, string | undefined]).filter(([_, v]: [string, string | undefined]) => v !== undefined) as [string, string][])
       : allVars;
 
     if (Object.keys(vars).length === 0) {
