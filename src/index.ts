@@ -1,12 +1,11 @@
 import { dotenv } from "./dotenv.js";
-
-export { envString as string, envNumber as number, envBoolean as boolean, envEnum as enum, envJson as json, envUrl as url, envEmail as email } from "./env-spec.js";
-export { EnvValidationError } from "./errors.js";
-export type { EnvSpec, EnvParseOptions, EnvValidationError as EnvValidationErrorType, EnvSafeResult, EnvSafeError, InferSchemaType } from "./types.js";
-
 import type { EnvSpec, EnvParseOptions, EnvSafeResult, EnvSafeError, InferSchemaType, EnvValidationError as EnvValError } from "./types.js";
 import { coerceValue } from "./validators.js";
 import { EnvValidationError } from "./errors.js";
+import { envString, envNumber, envBoolean, envEnum, envJson, envUrl, envEmail } from "./env-spec.js";
+
+export type { EnvSpec, EnvParseOptions, EnvValidationError as EnvValidationErrorType, EnvSafeResult, EnvSafeError, InferSchemaType } from "./types.js";
+export { EnvValidationError } from "./errors.js";
 
 function loadEnv(options?: EnvParseOptions): Record<string, string> {
   if (options?.env !== undefined) {
@@ -17,7 +16,7 @@ function loadEnv(options?: EnvParseOptions): Record<string, string> {
   return { ...process.env, ...dotenv() } as Record<string, string>;
 }
 
-export function validate<T extends Record<string, EnvSpec<any>>>(
+function validateFn<T extends Record<string, EnvSpec<any>>>(
   schema: T,
   options?: EnvParseOptions
 ): InferSchemaType<T> {
@@ -41,7 +40,7 @@ export function validate<T extends Record<string, EnvSpec<any>>>(
   return result as InferSchemaType<T>;
 }
 
-export function safeValidate<T extends Record<string, EnvSpec<any>>>(
+function safeValidateFn<T extends Record<string, EnvSpec<any>>>(
   schema: T,
   options?: EnvParseOptions
 ): EnvSafeResult<InferSchemaType<T>> | EnvSafeError<InferSchemaType<T>> {
@@ -62,18 +61,20 @@ export function safeValidate<T extends Record<string, EnvSpec<any>>>(
   }
 
   if (errors.length > 0) {
-    return {
-      success: false,
-      data: result as Partial<InferSchemaType<T>>,
-      errors,
-    };
+    return { success: false as const, data: result as Partial<InferSchemaType<T>>, errors };
   }
 
-  return {
-    success: true,
-    data: result as InferSchemaType<T>,
-    errors: [],
-  };
+  return { success: true as const, data: result as InferSchemaType<T>, errors: [] };
 }
 
-export { coerceValue } from "./validators.js";
+export const env = {
+  string: envString,
+  number: envNumber,
+  boolean: envBoolean,
+  enum: envEnum,
+  json: envJson,
+  url: envUrl,
+  email: envEmail,
+  validate: validateFn,
+  safeValidate: safeValidateFn,
+};

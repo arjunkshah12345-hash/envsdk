@@ -51,6 +51,22 @@ export class EnvSpecImpl<T> implements EnvSpec<T> {
     this._secret = true;
     return this;
   }
+
+  url(): EnvSpec<string> {
+    if (this._type === "string") {
+      (this as EnvSpecImpl<string>)._type = "url";
+      return this as unknown as EnvSpec<string>;
+    }
+    throw new Error(".url() can only be called on a string spec");
+  }
+
+  email(): EnvSpec<string> {
+    if (this._type === "string") {
+      (this as EnvSpecImpl<string>)._type = "email";
+      return this as unknown as EnvSpec<string>;
+    }
+    throw new Error(".email() can only be called on a string spec");
+  }
 }
 
 export function envString(): EnvSpec<string> {

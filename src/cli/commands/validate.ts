@@ -27,9 +27,9 @@ export const validateCmd = new Command("validate")
         process.exit(1);
       }
 
-      const { safeValidate } = await import("../../index.js");
+      const { env } = await import("../../index.js");
       const envData = envPath ? { env: parseEnvFile(envPath) } : undefined;
-      const result = safeValidate(schema, envData || undefined);
+      const result = env.safeValidate(schema, envData || undefined);
 
       if (result.success) {
         console.log(chalk.green("✔ All environment variables are valid"));

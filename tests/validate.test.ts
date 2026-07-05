@@ -1,15 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { validate, safeValidate } from "../src/index.js";
-import { string, number, boolean, enum as envEnum, url, email, json } from "../src/index.js";
+import { env } from "../src/index.js";
 
-describe("validate()", () => {
+describe("env.validate()", () => {
   it("validates required string vars", () => {
     const schema = {
-      DATABASE_URL: url(),
-      PORT: number().default(3000),
+      DATABASE_URL: env.string().url(),
+      PORT: env.number().default(3000),
     };
 
-    const result = validate(schema, {
+    const result = env.validate(schema, {
       env: { DATABASE_URL: "https://example.com/db" },
     });
 
@@ -18,65 +17,16 @@ describe("validate()", () => {
   });
 
   it("throws on missing required field", () => {
-    const schema = { DATABASE_URL: url() };
+    const schema = { DATABASE_URL: env.string().url() };
 
-    expect(() => validate(schema, { env: {} })).toThrow("Environment validation failed");
-  });
-
-  it("throws on invalid url", () => {
-    const schema = { SITE: url() };
-
-    expect(() => validate(schema, { env: { SITE: "not-a-url" } })).toThrow();
-  });
-
-  it("throws on invalid email", () => {
-    const schema = { EMAIL: email() };
-
-    expect(() => validate(schema, { env: { EMAIL: "bad" } })).toThrow();
-  });
-
-  it("parses numbers", () => {
-    const schema = { PORT: number() };
-    const result = validate(schema, { env: { PORT: "8080" } });
-    expect(result.PORT).toBe(8080);
-  });
-
-  it("parses booleans", () => {
-    const schema = { DEBUG: boolean() };
-    expect(validate(schema, { env: { DEBUG: "true" } }).DEBUG).toBe(true);
-    expect(validate(schema, { env: { DEBUG: "false" } }).DEBUG).toBe(false);
-  });
-
-  it("validates enum values", () => {
-    const schema = { NODE_ENV: envEnum(["dev", "prod"] as const) };
-    expect(() => validate(schema, { env: { NODE_ENV: "staging" } })).toThrow();
-    const result = validate(schema, { env: { NODE_ENV: "prod" } });
-    expect(result.NODE_ENV).toBe("prod");
-  });
-
-  it("parses json", () => {
-    const schema = { CONFIG: json<{ port: number }>() };
-    const result = validate(schema, { env: { CONFIG: '{"port": 3000}' } });
-    expect(result.CONFIG).toEqual({ port: 3000 });
-  });
-
-  it("applies transform", () => {
-    const schema = { NAME: string().transform((v) => v.toUpperCase()) };
-    const result = validate(schema, { env: { NAME: "hello" } });
-    expect(result.NAME).toBe("HELLO");
-  });
-
-  it("applies pattern", () => {
-    const schema = { KEY: string().pattern(/^sk-/) };
-    expect(() => validate(schema, { env: { KEY: "wrong" } })).toThrow();
-    expect(validate(schema, { env: { KEY: "sk-abc" } }).KEY).toBe("sk-abc");
+    expect(() => env.validate(schema, { env: {} })).toThrow("Environment validation failed");
   });
 });
 
-describe("safeValidate()", () => {
+describe("env.safeValidate()", () => {
   it("returns success with data", () => {
-    const schema = { PORT: number().default(3000) };
-    const result = safeValidate(schema, { env: { PORT: "8080" } });
+    const schema = { PORT: env.number().default(3000) };
+    const result = env.safeValidate(schema, { env: { PORT: "8080" } });
 
     expect(result.success).toBe(true);
     if (result.success) {
@@ -86,15 +36,131 @@ describe("safeValidate()", () => {
 
   it("returns error with partial data", () => {
     const schema = {
-      REQUIRED: string(),
-      OPTIONAL: string().optional(),
+      REQUIRED: env.string(),
+      OPTIONAL: env.string().optional(),
     };
-    const result = safeValidate(schema, { env: {} });
+    const result = env.safeValidate(schema, { env: {} });
 
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.errors).toHaveLength(1);
       expect(result.errors[0].key).toBe("REQUIRED");
     }
+  });
+});
+
+describe("env spec builders", () => {
+  it("string() creates a string spec", () => {
+    const spec = env.string();
+    expect(spec._type).toBe("string");
+    expect(spec._required).toBe(true);
+  });
+
+  it("number() creates a number spec", () => {
+    const spec = env.number();
+    expect(spec._type).toBe("number");
+  });
+
+  it("boolean() creates a boolean spec", () => {
+    const spec = env.boolean();
+    expect(spec._type).toBe("boolean");
+  });
+
+  it("enum() creates an enum spec with values", () => {
+    const spec = env.enum(["dev", "prod"] as const);
+    expect(spec._type).toBe("enum");
+    expect(spec._enumValues).toEqual(["dev", "prod"]);
+  });
+
+  it("url() creates a url spec", () => {
+    const spec = env.url();
+    expect(spec._type).toBe("url");
+  });
+
+  it("email() creates an email spec", () => {
+    const spec = env.email();
+    expect(spec._type).toBe("email");
+  });
+
+  it("json() creates a json spec", () => {
+    const spec = env.json();
+    expect(spec._type).toBe("json");
+  });
+});
+
+describe("env spec modifiers", () => {
+  it("optional() makes a spec not required", () => {
+    const spec = env.string().optional();
+    expect(spec._required).toBe(false);
+  });
+
+  it("default() sets default value", () => {
+    const spec = env.string().default("fallback");
+    expect(spec._default).toBe("fallback");
+    expect(spec._required).toBe(false);
+  });
+
+  it("description() sets description", () => {
+    const spec = env.string().description("The database URL");
+    expect(spec._description).toBe("The database URL");
+  });
+
+  it("pattern() sets validation regex", () => {
+    const spec = env.string().pattern(/^[a-z]+$/);
+    expect(spec._pattern).toEqual(/^[a-z]+$/);
+  });
+
+  it("secret() marks as secret", () => {
+    const spec = env.string().secret();
+    expect(spec._secret).toBe(true);
+  });
+});
+
+describe("validation logic", () => {
+  it("throws on invalid url", () => {
+    const schema = { SITE: env.url() };
+    expect(() => env.validate(schema, { env: { SITE: "not-a-url" } })).toThrow();
+  });
+
+  it("throws on invalid email", () => {
+    const schema = { EMAIL: env.email() };
+    expect(() => env.validate(schema, { env: { EMAIL: "bad" } })).toThrow();
+  });
+
+  it("parses numbers", () => {
+    const schema = { PORT: env.number() };
+    const result = env.validate(schema, { env: { PORT: "8080" } });
+    expect(result.PORT).toBe(8080);
+  });
+
+  it("parses booleans", () => {
+    const schema = { DEBUG: env.boolean() };
+    expect(env.validate(schema, { env: { DEBUG: "true" } }).DEBUG).toBe(true);
+    expect(env.validate(schema, { env: { DEBUG: "false" } }).DEBUG).toBe(false);
+  });
+
+  it("validates enum values", () => {
+    const schema = { NODE_ENV: env.enum(["dev", "prod"] as const) };
+    expect(() => env.validate(schema, { env: { NODE_ENV: "staging" } })).toThrow();
+    const result = env.validate(schema, { env: { NODE_ENV: "prod" } });
+    expect(result.NODE_ENV).toBe("prod");
+  });
+
+  it("parses json", () => {
+    const schema = { CONFIG: env.json<{ port: number }>() };
+    const result = env.validate(schema, { env: { CONFIG: '{"port": 3000}' } });
+    expect(result.CONFIG).toEqual({ port: 3000 });
+  });
+
+  it("applies transform", () => {
+    const schema = { NAME: env.string().transform((v) => v.toUpperCase()) };
+    const result = env.validate(schema, { env: { NAME: "hello" } });
+    expect(result.NAME).toBe("HELLO");
+  });
+
+  it("applies pattern", () => {
+    const schema = { KEY: env.string().pattern(/^sk-/) };
+    expect(() => env.validate(schema, { env: { KEY: "wrong" } })).toThrow();
+    expect(env.validate(schema, { env: { KEY: "sk-abc" } }).KEY).toBe("sk-abc");
   });
 });

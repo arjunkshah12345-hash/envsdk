@@ -53,4 +53,6 @@ export interface EnvSpec<T> {
   pattern(regex: RegExp): EnvSpec<T>;
   transform(fn: (value: string) => string): EnvSpec<T>;
   secret(): EnvSpec<T>;
+  url(): EnvSpec<string>;
+  email(): EnvSpec<string>;
 }
