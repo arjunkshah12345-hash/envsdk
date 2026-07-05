@@ -3,7 +3,7 @@
 Type-safe environment variable SDK — define, validate, deploy.
 
 ```ts
-import { env } from "@usefulsdk/env"
+import { env } from "envsdk"
 
 const config = env.validate({
   DATABASE_URL: env.string().url(),
@@ -13,12 +13,12 @@ const config = env.validate({
 })
 ```
 
-[GitLab](https://gitlab.com/arjunkshah/usefulsdk) — [npm](https://npmjs.com/package/@usefulsdk/env)
+[GitLab](https://gitlab.com/arjunkshah/envsdk) — [npm](https://npmjs.com/package/envsdk)
 
 ## Install
 
 ```sh
-npm install @usefulsdk/env
+npm install envsdk
 ```
 
 ## SDK Surface
@@ -67,10 +67,10 @@ const config = env.validate(schema, {
 ### Platform adapters
 
 ```ts
-import { vercel } from "@usefulsdk/env/vercel"
-import { github } from "@usefulsdk/env/github"
-import { cloudflare } from "@usefulsdk/env/cloudflare"
-import { testing } from "@usefulsdk/env/testing"
+import { vercel } from "envsdk/vercel"
+import { github } from "envsdk/github"
+import { cloudflare } from "envsdk/cloudflare"
+import { testing } from "envsdk/testing"
 
 // Push/Pull/Diff
 await vercel.push(vars, { token: "...", project: "my-project" })
@@ -101,10 +101,10 @@ npx envsdk push vercel --project my-project --dry-run
 
 | Entry point | Platform | Auth |
 |-------------|----------|------|
-| `@usefulsdk/env/vercel` | Vercel | `VERCEL_TOKEN` or `--token` |
-| `@usefulsdk/env/github` | GitHub Actions | `GITHUB_TOKEN` or `--token` |
-| `@usefulsdk/env/cloudflare` | Cloudflare Workers | `CLOUDFLARE_API_TOKEN` |
-| `@usefulsdk/env/testing` | In-memory | None |
+| `envsdk/vercel` | Vercel | `VERCEL_TOKEN` or `--token` |
+| `envsdk/github` | GitHub Actions | `GITHUB_TOKEN` or `--token` |
+| `envsdk/cloudflare` | Cloudflare Workers | `CLOUDFLARE_API_TOKEN` |
+| `envsdk/testing` | In-memory | None |
 
 ## Development
 
