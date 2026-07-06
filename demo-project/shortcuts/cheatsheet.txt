@@ -1,0 +1,36 @@
+envsdk demo commands
+────────────────────
+Keep this file open during recording.
+Click a command → Cmd+C → Cmd+V into terminal.
+
+──────────────────────────────────────────
+Q  npx envsdk validate
+──────────────────────────────────────────
+   ✓ Green checkmark — all valid
+
+──────────────────────────────────────────
+W  npx envsdk diff testing
+──────────────────────────────────────────
+   6 differences — local vs remote
+
+──────────────────────────────────────────
+E  npx envsdk push testing --dry-run
+──────────────────────────────────────────
+   Dry run — safe preview
+
+──────────────────────────────────────────
+R  npx envsdk push testing
+──────────────────────────────────────────
+   ✓ Pushed 6 variables
+
+──────────────────────────────────────────
+T  npx envsdk pull testing
+──────────────────────────────────────────
+   Fetches all 6 variables
+
+──────────────────────────────────────────
+Y  npx envsdk validate --env .env.invalid
+──────────────────────────────────────────
+   3 errors — then fix and re-run
+
+──────────────────────────────────────────
