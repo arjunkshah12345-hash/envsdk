@@ -1,52 +1,34 @@
-# envsdk demo — keyboard shortcuts
+# envsdk demo shortcuts
 
-6 macOS **Quick Actions** that type commands into your terminal.  
-Double-click to install, then assign keyboard shortcuts in System Settings.
+Two ways to instantly type envsdk commands in Terminal.
 
-## Install (one-time)
+## Approach 1: Shell aliases (guaranteed)
 
-### 1. Install the Quick Actions
+Already set up in `~/.zshrc`. Type any of these in Terminal and press Enter:
 
-Open each `.workflow` file in `workflows/` by double-clicking it.  
-Automator opens → click **Install** (⌘S also works).
+| Type | Runs |
+|------|------|
+| `,,q` | `npx envsdk validate` |
+| `,,w` | `npx envsdk diff testing` |
+| `,,e` | `npx envsdk push testing --dry-run` |
+| `,,r` | `npx envsdk push testing` |
+| `,,t` | `npx envsdk pull testing` |
+| `,,y` | `npx envsdk validate --env .env.invalid` |
 
-| File | What it types |
-|------|---------------|
-| `envsdk-validate.workflow` | `npx envsdk validate` |
-| `envsdk-diff.workflow` | `npx envsdk diff testing` |
-| `envsdk-push-dry.workflow` | `npx envsdk push testing --dry-run` |
-| `envsdk-push.workflow` | `npx envsdk push testing` |
-| `envsdk-pull.workflow` | `npx envsdk pull testing` |
-| `envsdk-validate-invalid.workflow` | `npx envsdk validate --env .env.invalid` |
+Works immediately — no restart needed.
 
-### 2. Assign keyboard shortcuts
+## Approach 2: macOS Text Replacements (system-wide)
 
-1. **System Settings** → **Keyboard** → **Keyboard Shortcuts...** → **Services**
-2. Scroll down to **Text** section
-3. Find each `envsdk` service and assign a shortcut:
+Also set up in System Settings. Type `,,q` anywhere (including Terminal) and it auto-expands to the full command.
 
-| Service name | Shortcut |
-|-------------|----------|
-| `envsdk validate` | ⌘⌥Q |
-| `envsdk diff` | ⌘⌥W |
-| `envsdk push-dry` | ⌘⌥E |
-| `envsdk push` | ⌘⌥R |
-| `envsdk pull` | ⌘⌥T |
-| `envsdk validate-invalid` | ⌘⌥Y |
+If it doesn't work immediately, restart Terminal or open **System Settings → Keyboard → Text Replacements** — you'll see all 6 entries listed there.
 
-*(If the services don't appear, run `killall SystemUIServer` in Terminal or log out/in.)*
+## How to record
 
-## Record (60 seconds)
-
-1. Open Terminal → `cd path/to/demo-project`
+1. Open Terminal → `cd ~/path/to/demo-project`
 2. Start screen recording (QuickTime Player)
-3. Tap **Q W E R T Y** — each key types a command
-4. Press **Enter** after each to run it
+3. Type `,,q` → command expands/enter → green checkmark ✓
+4. Type `,,y` → shows 3 validation errors ✗
 5. Stop recording
 
-## Tips
-
-- **Dark terminal theme**, big font (18-20px), full-screen
-- **Type slowly** — pause 2s after each command so output is readable
-- **No API keys needed** — `testing` adapter is in-memory
-- The Y key shows the error case (3 validation errors)
+All commands use the `testing` adapter — no API keys needed.
