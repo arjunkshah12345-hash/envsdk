@@ -32,18 +32,17 @@ show_help
 
 while true; do
   read -rsn1 key
-  key_lower="${key,,}"
-  case "$key_lower" in
-    q) run "npx envsdk validate" ;;
-    w) run "npx envsdk diff testing" ;;
-    e) run "npx envsdk push testing --dry-run" ;;
-    r) run "npx envsdk push testing" ;;
-    t) run "npx envsdk pull testing" ;;
-    y) run "npx envsdk validate --env .env.invalid"
-       echo "  → now with the .env fixed..."
-       sleep 0.8
-       run "npx envsdk validate" ;;
-    h) show_help ;;
+  case "$key" in
+    q|Q) run "npx envsdk validate" ;;
+    w|W) run "npx envsdk diff testing" ;;
+    e|E) run "npx envsdk push testing --dry-run" ;;
+    r|R) run "npx envsdk push testing" ;;
+    t|T) run "npx envsdk pull testing" ;;
+    y|Y) run "npx envsdk validate --env .env.invalid"
+         echo "  → now with the .env fixed..."
+         sleep 0.8
+         run "npx envsdk validate" ;;
+    h|H) show_help ;;
     $'\e') echo ""
        break ;;
   esac
