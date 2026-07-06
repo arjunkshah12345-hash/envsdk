@@ -23,6 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,510;14..32,590&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -116,7 +118,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.85);backdrop-filter
 .hero-glow{position:absolute;width:600px;height:600px;top:-200px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(94,106,210,.06) 0%,transparent 70%);pointer-events:none}
 .hero h1{font-size:64px;font-weight:510;line-height:1.05;letter-spacing:-1.4px;color:#f7f8f8;margin-bottom:16px}
 .hero h1 .accent{color:#5e6ad2;position:relative}
-.hero h1 .accent::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:3px;background:#5e6ad2;border-radius:2px;opacity:.4}
+.hero h1 .accent .underline{position:absolute;bottom:2px;left:0;right:0;height:3px;background:#5e6ad2;border-radius:2px;transform-origin:left;transform:scaleX(0)}
 .hero p{font-size:17px;font-weight:400;line-height:1.6;color:#8a8f98;letter-spacing:-.15px;max-width:480px;margin:0 auto 32px}
 .hero-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:0}
 .btn-primary{background:#5e6ad2;color:#fff;padding:9px 18px;border-radius:6px;font-size:14px;font-weight:510;border:none;cursor:pointer;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:6px}
@@ -215,6 +217,13 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.85);backdrop-filter
 .cta-code{font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(255,255,255,.3);background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:8px 14px;display:inline-block;margin-top:18px;user-select:all;transition:border-color .2s}
 .cta-code:hover{border-color:rgba(94,106,210,.2)}
 
+/* Animations - Linear-style blur-pop-up */
+.blur-word{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(40%)}
+.blur-pop{opacity:0;filter:blur(10px);transform:translateY(40%)}
+@media(prefers-reduced-motion:reduce){
+  .blur-word,.blur-pop{opacity:1;filter:blur(0);transform:none}
+}
+
 /* Footer */
 footer{padding:24px 24px;border-top:1px solid rgba(255,255,255,.04);text-align:center}
 footer p{font-size:11px;font-weight:400;color:#62666d;letter-spacing:.02em}
@@ -281,11 +290,11 @@ footer a:hover{color:#f7f8f8}
 <!-- Hero -->
 <section class="hero">
   <div class="hero-glow"></div>
-  <h1>Type-safe env vars for <span class="accent">TypeScript</span></h1>
-  <p>Define a schema once with built-in validators. Validate at startup. Push to any platform. Types fall out for free.</p>
-  <div class="hero-actions">
-    <a href="/quickstart" class="btn-primary">Try it now &rarr;</a>
-    <a href="https://gitlab.com/arjunkshah/envsdk" target="_blank" class="btn-ghost">View on GitLab &rarr;</a>
+  <h1 id="hero-heading"></h1>
+  <p id="hero-sub" class="blur-pop">Define a schema once with built-in validators. Validate at startup. Push to any platform. Types fall out for free.</p>
+  <div class="hero-actions" id="hero-actions">
+    <a href="/quickstart" class="btn-primary blur-pop">Try it now &rarr;</a>
+    <a href="https://gitlab.com/arjunkshah/envsdk" target="_blank" class="btn-ghost blur-pop">View on GitLab &rarr;</a>
   </div>
 </section>
 
@@ -568,10 +577,131 @@ footer a:hover{color:#f7f8f8}
 
 <script>
 // Enable JS mode - FAQ accordion (CSS handles .js-mode hide/show)
-// Without JS, all answers are visible (noscript fallback)
 document.body.classList.add('js-mode');
+gsap.registerPlugin(ScrollTrigger);
 
-// Copy to clipboard
+// =====================================================
+// LINEAR-STYLE BLUR-POP-UP ANIMATIONS
+// =====================================================
+
+// ---- Hero: Split heading into words with blur-pop-up ----
+(function() {
+  const headingEl = document.getElementById('hero-heading');
+  if (!headingEl) return;
+  
+  const text = 'Type-safe env vars for';
+  const accentText = 'TypeScript';
+  const words = text.split(' ');
+  
+  // Build word spans + underline
+  const totalWords = words.length + 1; // 4 regular + 1 accent
+  const staggerIntervals = totalWords - 1;
+  
+  words.forEach(w => { headingEl.innerHTML += `<span class="blur-word">${w}</span> `; });
+  headingEl.innerHTML += `<span class="accent"><span class="blur-word" style="display:inline-block">${accentText}</span><span class="underline"></span></span>`;
+  
+  const mm = gsap.matchMedia();
+  
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const wordDuration = 0.7;
+    const wordStagger = 0.1;
+    const underlineDelay = 0.08;
+    
+    // End of last word = wordStart + staggerIntervals*stagger + wordDuration
+    const lastWordEnd = 0.2 + staggerIntervals * wordStagger + wordDuration;
+    
+    // Smoother, more deliberate pace — power4 deceleration
+    const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    
+    // Heading words — staggered blur-pop-up (smoother, more spaced)
+    tl.fromTo('.hero h1 .blur-word', 
+      { opacity: 0, filter: 'blur(10px)', y: '40%' },
+      { opacity: 1, filter: 'blur(0px)', y: '0%', duration: wordDuration, stagger: wordStagger },
+      0.2
+    );
+    
+    // Underline animates AFTER the last word finishes
+    tl.fromTo('.hero h1 .accent .underline',
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.5, ease: 'power3.inOut' },
+      lastWordEnd + underlineDelay
+    );
+    
+    // Subtitle — blur-pop-up with delay (starts after underline appears)
+    tl.fromTo('#hero-sub',
+      { opacity: 0, filter: 'blur(10px)', y: '40%' },
+      { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.5 },
+      lastWordEnd + underlineDelay + 0.5
+    );
+    
+    // Buttons — blur-pop-up with staggered delay
+    tl.fromTo('#hero-actions .blur-pop',
+      { opacity: 0, filter: 'blur(8px)', y: 20 },
+      { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.4, stagger: 0.08 },
+      lastWordEnd + underlineDelay + 0.5 + 0.2
+    );
+  });
+  
+  mm.add('(prefers-reduced-motion: reduce)', () => {
+    gsap.set('.blur-word, .blur-pop, .hero h1 .accent .underline', { opacity: 1, filter: 'blur(0px)', y: 0, scaleX: 1 });
+  });
+})();
+
+// ---- Body sections: scroll-triggered blur-pop-up ----
+(function() {
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    document.querySelectorAll('.section, .demo-section, .cta-section').forEach(section => {
+      const label = section.querySelector('.section-label');
+      const heading = section.querySelector('h2');
+      const desc = section.querySelector('.section-desc, .demo-section-content > p:first-of-type, .cta-section p');
+      const cards = section.querySelectorAll('.product-card, .adapter-card, .feature-demo-card, .faq-item');
+      
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        }
+      });
+      
+      if (label) {
+        tl.fromTo(label,
+          { opacity: 0, filter: 'blur(6px)', y: 12 },
+          { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.35, ease: 'power3.out' },
+          0
+        );
+      }
+      if (heading) {
+        tl.fromTo(heading,
+          { opacity: 0, filter: 'blur(8px)', y: '35%' },
+          { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.5, ease: 'power3.out' },
+          0.15
+        );
+      }
+      if (desc) {
+        tl.fromTo(desc,
+          { opacity: 0, filter: 'blur(6px)', y: 12 },
+          { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.4, ease: 'power3.out' },
+          0.4
+        );
+      }
+      if (cards.length) {
+        tl.fromTo(cards,
+          { opacity: 0, filter: 'blur(5px)', y: 20 },
+          { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.35, ease: 'power3.out', stagger: 0.06 },
+          0.55
+        );
+      }
+    });
+  });
+  
+  mm.add('(prefers-reduced-motion: reduce)', () => {
+    gsap.set('.blur-word, .blur-pop', { opacity: 1, filter: 'blur(0px)', y: 0 });
+  });
+})();
+
+// ---- Copy to clipboard ----
 document.querySelectorAll('.btn-primary').forEach(btn => {
   btn.addEventListener('click', () => {
     const cmd = btn.textContent.trim() === 'npx envsdk validate' ? 'npx envsdk validate' : 'npm install envsdk';
@@ -583,7 +713,7 @@ document.querySelectorAll('.btn-primary').forEach(btn => {
   });
 });
 
-// FAQ accordion (works as enhancement, JS-free fallback shows all answers)
+// ---- FAQ accordion ----
 document.querySelectorAll('.faq-question').forEach(q => {
   q.addEventListener('click', () => {
     const item = q.parentElement;
@@ -593,7 +723,7 @@ document.querySelectorAll('.faq-question').forEach(q => {
   });
 });
 
-// Scroll-triggered video lazy play for feature cards
+// ---- Scroll-triggered video lazy play ----
 const featureVideos = document.querySelectorAll('.feature-demo-card video');
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries) => {
